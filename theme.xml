@@ -1,0 +1,1585 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | دروس وفروض واختبارات<b:else/><data:view.title.escaped/></b:if></title>
+<!-- الإخفاء عن محركات البحث يخص مدونة الاختبار فقط&#1548; وصفحات البحث الداخلي والأرشيف والخطأ -->
+<b:if cond='data:blog.homepageUrl contains &quot;dous22&quot;'>
+<meta content='noindex, nofollow' name='robots'/>
+<b:elseif cond='data:view.isError or data:view.isArchive or data:view.search.query'/>
+<meta content='noindex, follow' name='robots'/>
+<b:else/>
+<meta content='max-image-preview:large, max-snippet:-1' name='robots'/>
+</b:if>
+<b:include data='blog' name='all-head-content'/>
+<b:if cond='not data:blog.metaDescription'>
+<b:if cond='data:view.isHomepage'><meta content='دروس وملخصات وفروض واختبارات مع الحلول لتلاميذ التعليم الابتدائي والمتوسط والثانوي في الجزائر، مرتبة حسب السنة الدراسية.' name='description'/>
+<b:elseif cond='data:view.description'/><meta expr:content='data:view.description.escaped' name='description'/></b:if>
+</b:if>
+<meta expr:content='data:blog.title' property='og:site_name'/>
+<meta content='ar_DZ' property='og:locale'/>
+<meta expr:content='data:view.isPost ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
+<meta content='summary_large_image' name='twitter:card'/>
+<b:if cond='data:view.isHomepage'>
+<script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebSite&quot;,&quot;name&quot;:&quot;<data:blog.title.jsonEscaped/>&quot;,&quot;url&quot;:&quot;<data:blog.homepageUrl.jsonEscaped/>&quot;,&quot;inLanguage&quot;:&quot;ar&quot;}</script>
+</b:if>
+<meta content='#0b7a43' name='theme-color'/>
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
+<b:skin version='1.0.0'><![CDATA[
+/* قالب مدونة التربية والتعليم - الإصدار 2.2
+<Group description="الألوان" selector="body">
+<Variable name="main.color" description="اللون الرئيسي" type="color" default="#0b7a43" value="#0b7a43"/>
+<Variable name="primary.color" description="لون الابتدائي" type="color" default="#0b7a43" value="#0b7a43"/>
+<Variable name="middle.color" description="لون المتوسط" type="color" default="#1b5fb4" value="#1b5fb4"/>
+<Variable name="secondary.color" description="لون الثانوي" type="color" default="#6b3fa0" value="#6b3fa0"/>
+<Variable name="accent.color" description="لون الإبراز" type="color" default="#ffc400" value="#ffc400"/>
+</Group>
+*/
+/* ---------- أساس ---------- */
+:root{--main:$(main.color);--s1:$(primary.color);--s2:$(middle.color);--s3:$(secondary.color);--hi:$(accent.color);--bg:#fff;--ink:#15231b;--mute:#586a5f;--line:#d9e4ec;--soft:#f1f6f2;--link:#0b7a43;color-scheme:light}
+:root[data-theme=dark]{--bg:#101713;--ink:#e8efe9;--mute:#a3b3a8;--line:#2a3830;--soft:#19231d;--link:#6fd39c;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 'Readex Pro',Tahoma,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+footer{margin-top:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.in{width:100%;max-width:74rem;margin-inline:auto;padding-inline:1rem}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:1rem;top:.5rem;z-index:9;background:var(--bg);padding:.5rem 1rem}
+.hide{display:none}
+/* ---------- الرأس ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
+.brand{display:block;font-size:1.25rem;font-weight:700;line-height:1.4}
+.brand img{display:block;width:auto;height:5rem;max-width:min(60vw,19rem);object-fit:contain}
+[data-theme=dark] .brand img{background:#fff;border-radius:.75rem;padding:.25rem .6rem}
+.icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:var(--soft)}
+.bar{background:var(--main);color:#fff}
+.bar ul{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+.bar ul::-webkit-scrollbar{display:none}
+.bar a{display:block;padding:.8rem .85rem;font-size:.9375rem;white-space:nowrap;border-bottom:3px solid transparent}
+.bar a:hover,.bar .on a{border-color:var(--hi)}
+@media(max-width:600px){.bar ul{gap:0}.bar li{flex:1 0 auto}.bar a{padding-inline:.5rem;text-align:center}}
+/* يعرض القائمة المعتمدة فقط إن أعاد بلوجر قائمة قديمة */
+#menu>.widget:not(#LinkList11),#foot>.widget:not(#LinkList12){display:none}
+/* ---------- البحث ---------- */
+.find{display:flex;margin-block:1.25rem;border:2px solid var(--main);border-radius:.875rem;overflow:hidden;background:var(--bg)}
+.find:focus-within{outline:3px solid var(--hi);outline-offset:1px}
+.find input{flex:1;min-width:0;border:0;background:none;padding:.8rem 1rem;outline:0;-webkit-appearance:none;appearance:none}
+.find button{display:flex;align-items:center;gap:.5rem;border:0;background:var(--main);color:#fff;font-weight:600;padding:0 1.1rem}
+/* ---------- المراحل الدراسية ---------- */
+.levels{display:grid;gap:.75rem}
+.level{color:#fff;border-radius:1rem;padding:.9rem 1rem 1rem;scroll-margin-top:1rem}
+.l1{background:var(--s1)}.l2{background:var(--s2)}.l3{background:var(--s3)}
+.level h2{display:flex;align-items:center;gap:.6rem;font-size:1.125rem;font-weight:700;margin-bottom:.7rem}
+.level h2 svg{width:2.25rem;height:2.25rem;padding:.4rem;border-radius:.65rem;background:#fff}
+.l1 h2 svg{color:var(--s1)}.l2 h2 svg{color:var(--s2)}.l3 h2 svg{color:var(--s3)}
+.level ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+.level li a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:4rem;border-radius:.75rem;background:rgba(255,255,255,.16);font-size:.8125rem;line-height:1.35;transition:background .15s}
+.level li b{font-size:1.5rem;line-height:1.15}
+.level li a:hover{background:rgba(255,255,255,.3)}
+.level li.wide{grid-column:span 2}
+.level li.wide a{background:var(--hi);color:#241c00;font-weight:700;font-size:.875rem;text-align:center;padding:.25rem}
+@media(min-width:860px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ---------- أيقونات الوصول السريع ---------- */
+.quick{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:.5rem;height:100%;padding:1rem .5rem;border:1px solid var(--line);border-radius:1rem;font-size:.875rem;font-weight:600;line-height:1.5;text-align:center;transition:border-color .15s}
+.quick svg{width:3rem;height:3rem;padding:.65rem;border-radius:50%;background:var(--soft);color:var(--link)}
+.quick a:hover{border-color:var(--link)}
+/* ---------- هيكل الصفحة ---------- */
+.cols{display:grid;gap:2.5rem;margin-block:2rem 3rem}
+.cols>*{min-width:0}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,1fr) 19rem;gap:3rem}.error .cols,.home .cols{grid-template-columns:minmax(0,1fr)}}
+.error aside,.home aside{display:none}
+.home .cols{margin-block:1.5rem}
+.head{font-size:1.375rem;font-weight:700;line-height:1.4;margin-bottom:.75rem}
+/* ---------- قائمة المشاركات ---------- */
+.headline{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.25rem}
+.headline .head{margin:0}
+.headline a{display:inline-flex;align-items:center;gap:.25rem;padding:.5rem 0;font-size:.9375rem;font-weight:600;color:var(--link)}
+.headline a svg{width:1.1rem;height:1.1rem}
+.rows{border:1px solid var(--line);border-radius:1.125rem;overflow:hidden}
+.row{--c:#a85508;position:relative;display:flex;align-items:center;gap:.875rem;padding:.875rem 1rem;transition:background .15s}
+.row.k1{--c:var(--s1)}.row.k2{--c:var(--s2)}.row.k3{--c:var(--s3)}
+.row+.row{border-top:1px solid var(--line)}
+.row:hover{background:var(--soft)}
+.row .mark{display:grid;place-items:center;flex:none;width:2.875rem;height:2.875rem;border-radius:.875rem;background:var(--c);color:#fff}
+.row .text{flex:1;min-width:0}
+.row h3{font-size:1rem;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.row h3 a::after{content:'';position:absolute;inset:0}
+.row h3 a:focus-visible{outline:0}
+.row:focus-within{outline:3px solid var(--hi);outline-offset:-3px}
+.row .facts{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .75rem;margin-top:.3rem;font-size:.8125rem;line-height:1.6;color:var(--mute)}
+.row .tag{position:relative;z-index:1;padding:.05rem .6rem;border-radius:.5rem;background:var(--soft);color:var(--c);font-weight:600}
+.row:hover .tag{background:var(--bg)}
+[data-theme=dark] .row .tag{color:var(--ink)}
+.row .tag:hover{text-decoration:underline}
+.row .go{width:1.25rem;height:1.25rem;color:var(--mute);transition:transform .15s}
+.row:hover .go{color:var(--c);transform:translateX(-.2rem)}
+.more{display:block;width:fit-content;margin:1.5rem auto 0;padding:.7rem 1.75rem;border-radius:.75rem;background:var(--main);color:#fff;font-weight:600}
+.note{padding:1rem;border-radius:.75rem;background:var(--soft)}
+/* ---------- المقال ---------- */
+/* لون المقال من لون مرحلته */
+.post{--c:#a85508}
+.post.k0{--c:var(--main)}.post.k1{--c:var(--s1)}.post.k2{--c:var(--s2)}.post.k3{--c:var(--s3)}
+.hero{background:var(--c);color:#fff;border-radius:1.125rem;padding:1.125rem 1.125rem 1.25rem;margin-bottom:1.5rem}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;font-size:.875rem;margin-bottom:.875rem}
+.crumb a{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem 0}
+.crumb a:hover{text-decoration:underline}
+.crumb svg{width:1.05rem;height:1.05rem}
+.crumb .chip{padding:.25rem .8rem;border-radius:.65rem;background:#fff;color:var(--c);font-weight:600}
+.post h1{font-size:clamp(1.375rem,5.5vw,2.125rem);font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.75rem;font-size:.875rem}
+.meta span:not(.hide){display:inline-flex;align-items:center;gap:.4rem}
+.meta svg{width:1.05rem;height:1.05rem}
+.toc{border:1px solid var(--line);border-radius:.875rem;margin-bottom:1.5rem}
+.toc summary{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;font-weight:600;cursor:pointer;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .turn{margin-inline-start:auto;transition:transform .2s}
+.toc[open] .turn{transform:rotate(180deg)}
+.toc ol{margin:0;padding:0 2.25rem 1rem;color:var(--link)}
+.toc li.sub{margin-inline-start:1rem;list-style:disc}
+.post-body{font-size:1.0625rem;line-height:1.95;overflow-wrap:break-word}
+.post-body::after{content:'';display:block;clear:both}
+.post-body h2,.post-body h3,.post-body h4{font-weight:700;line-height:1.5;margin:1.75rem 0 .6rem;scroll-margin-top:1rem}
+:root:not([data-theme=dark]) .post-body h2{color:var(--c)}
+.post-body h2{font-size:1.375rem}.post-body h3{font-size:1.1875rem}.post-body h4{font-size:1.0625rem}
+.post-body p{margin-block:.9rem}
+.post-body ul,.post-body ol{padding-inline-start:1.5rem;margin-block:.9rem}
+.post-body ul{list-style:disc}
+.post-body a{color:var(--link);text-decoration:underline;text-underline-offset:.25em}
+.post-body iframe,.post-body video{max-width:100%}
+.post-body blockquote{margin:1.25rem 0;padding:.75rem 1rem;background:var(--soft);border-radius:.75rem}
+.post-body table{border-collapse:collapse;width:100%}
+.post-body td,.post-body th{border:1px solid var(--line);padding:.5rem .65rem;text-align:start}
+.post-body th{background:var(--soft)}
+.post-body img{border-radius:.75rem}
+.scroll{overflow-x:auto;margin-block:1rem}
+.post-body a.dl,.post-body a[class*=btnf]{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;margin-block:1.25rem;padding:.5rem 1.25rem;border-radius:.875rem;background:var(--c);color:#fff;font-weight:700;line-height:1.6;text-align:center;text-decoration:none;transition:filter .15s}
+.post-body a.dl:hover,.post-body a[class*=btnf]:hover{filter:brightness(1.12)}
+.post-body li a.dl,.post-body td a.dl{display:inline-flex;min-height:2.5rem;margin:.25rem 0;padding:.35rem .9rem;border-radius:.65rem;font-size:.9375rem}
+.post-body td:has(>a.dl){text-align:center}
+.share{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-block:2rem;padding:.875rem 1rem;border-radius:1rem;background:var(--soft)}
+.share strong{flex:1 0 100%;font-size:.9375rem}
+.share a{display:grid;place-items:center;width:2.875rem;height:2.875rem;border-radius:50%;color:#fff;transition:transform .15s}
+.share a:hover{transform:translateY(-.15rem)}
+.share .fb{background:#1877f2}.share .wa{background:#128c4b}.share .tg{background:#1c86bd}
+.share .solid{fill:currentColor;stroke:none;width:1.6rem;height:1.6rem}
+.share button{display:inline-flex;align-items:center;gap:.5rem;height:2.875rem;margin-inline-start:auto;padding:0 1rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--bg);font-size:.9375rem;font-weight:600}
+.share button:hover{border-color:var(--link);color:var(--link)}
+.near{margin-block:2rem}
+/* ---------- التنقل بين المقالات ---------- */
+.step{display:grid;gap:.75rem;margin-block:1.5rem}
+@media(min-width:640px){.step{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
+.step a{display:block;min-height:4.75rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:1rem;transition:border-color .15s}
+.step a:hover{border-color:var(--link)}
+.step small{display:block;font-size:.8125rem;color:var(--link);font-weight:600}
+.step b{display:block;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+/* ---------- الإعلانات ---------- */
+.intro{color:var(--mute);margin-bottom:1rem}
+.ad[data-ad]{clear:both;min-height:17.5rem;margin-block:2.5rem;text-align:center}
+.ad[data-ad]::before{content:'إعلانات';display:block;font-size:.75rem;line-height:1.5;color:var(--mute);margin-bottom:.25rem}
+.ad ins{display:block}
+.ad[data-ad=top]{min-height:7.75rem;margin-block:1.5rem}
+.ad[data-ad=top] ins{width:100%;height:100px}
+.ad.test{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:.875rem;color:var(--mute)}
+.ad:has(ins[data-ad-status=unfilled]){display:none}
+/* ---------- التعليقات ونموذج الاتصال ---------- */
+.talk{margin-top:2.5rem}
+.talk .comments h3,.talk .comments .title{font-size:1.25rem;font-weight:700;margin-bottom:.75rem}
+.talk ol{list-style:none;padding:0}
+.talk .comment{padding-block:1rem;border-top:1px solid var(--line)}
+.talk .avatar-image-container{float:inline-start;width:2.5rem;height:2.5rem;border-radius:50%;overflow:hidden;background:var(--soft)}
+.talk .comment-block{margin-inline-start:3.25rem}
+.talk .comment-replies{margin-inline-start:2rem}
+.talk .user{font-style:normal;font-weight:600}
+.talk .datetime{font-size:.8125rem;color:var(--mute);margin-inline-start:.5rem}
+.talk .comment-actions a,.talk .continue a{color:var(--link);font-size:.875rem;margin-inline-end:.75rem}
+.talk .hidden,.talk .thread-toggle,.talk .thread-expanded .thread-count,.talk .loadmore{display:none}
+.talk iframe{width:100%;border:0}
+.contact-form-name,.contact-form-email,.contact-form-email-message{width:100%;max-width:none;margin:.25rem 0 1rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--soft)}
+.contact-form-email-message{min-height:9rem}
+.contact-form-button{border:0;border-radius:.75rem;background:var(--main);color:#fff;font-weight:600;padding:.75rem 2rem;cursor:pointer}
+/* ---------- الجانب ---------- */
+aside .widget+.widget,aside .section+.section .widget{margin-top:2rem}
+aside h2{font-size:1.125rem;font-weight:700;margin-bottom:.5rem}
+.top5{counter-reset:n}
+.top5 li{counter-increment:n;display:grid;grid-template-columns:2rem minmax(0,1fr);padding-block:.65rem;border-top:1px solid var(--line);font-size:.9375rem}
+.top5 li::before{content:counter(n);font-size:1.25rem;font-weight:700;line-height:1.3;color:var(--link)}
+.top5 a:hover{color:var(--link)}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem}
+.cats li:nth-child(n+19){display:none}
+.cats a{display:block;padding:.35rem .8rem;border-radius:.6rem;background:var(--soft);font-size:.875rem}
+.cats a:hover{background:var(--main);color:#fff}
+.cats small{color:var(--mute);margin-inline-start:.25rem}
+.cats a:hover small{color:inherit}
+/* ---------- التذييل والخطأ 404 ---------- */
+footer{background:#0c2a1a;color:#e6efe8;padding-block:2rem}
+footer .in{display:grid;gap:1.25rem}
+footer ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer a:hover{color:var(--hi)}
+footer strong{font-size:1.125rem}
+.copy{font-size:.875rem;color:#a9bfb0}
+.lost{text-align:center;padding-block:3rem}
+.lost b{display:block;font-size:5rem;line-height:1.2;color:var(--link)}
+.lost p{margin-block:.5rem 1.25rem}
+@media print{body>header,aside,footer,.share,.step,.near,.talk,.toc,.find,.ad{display:none!important}.hero{background:none;color:#000;padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+]]></b:skin>
+<b:template-skin><![CDATA[
+body#layout{padding:16px}
+body#layout .cols,body#layout .levels,body#layout .top,body#layout footer .in{display:block}
+body#layout .hide{display:block}
+body#layout .in{max-width:none;padding:0}
+body#layout div.section{margin:0 0 12px}
+body#layout footer,body#layout .bar{background:none;color:#222;padding:0}
+]]></b:template-skin>
+<script>/*<![CDATA[*/try{if(localStorage.getItem('edu-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}/*]]>*/</script>
+</head>
+<body>
+<b:class cond='data:view.isHomepage' name='home'/>
+<b:class cond='data:view.isError' name='error'/>
+<b:if cond='!data:view.isLayoutMode'>
+<a class='skip' href='#main'>انتقل إلى المحتوى</a>
+</b:if>
+<header>
+<div class='in top'>
+<b:section id='logo' maxwidgets='1' name='الشعار' showaddelement='false'>
+  <b:widget id='Header1' locked='true' title='مدونة التربية والتعليم EDU-DZ (رأس الصفحة)' type='Header' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjC2J0TDceOKylvwZediU9jeCRZmni73S8krJH30kz9uDKJb6tC3HHSvTss4xFz-PH_qus_cQxZt8GcOUQIa8TbaTw4PwXl8CavwljKiHZ1O9s9MgSr8oArLGMcOMtx9knzf9zy-Vnl4vudEUPaI6kxUNfAmAUaGxl9Fp7nHJYh_Xl-ugwYn1rMaV_WOE0/s461/1000065321.jpg</b:widget-setting>
+      <b:widget-setting name='displayHeight'>227</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>617</b:widget-setting>
+      <b:widget-setting name='useImage'>true</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+      <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+      <b:widget-setting name='displayWidth'>617</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+<a class='brand' expr:href='data:blog.homepageUrl'><b:if cond='data:useImage'><img expr:alt='data:blog.title' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width' fetchpriority='high'/><b:else/><data:title/></b:if></a>
+</b:includable>
+    <b:includable id='description'>
+  <div class='descriptionwrapper'>
+    <p class='description'><span><data:description/></span></p>
+  </div>
+</b:includable>
+    <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .header-widget-img-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+    <b:includable id='title'>
+  <b:tag cond='data:blog.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+    <data:title/>
+  </b:tag>
+</b:includable>
+  </b:widget>
+</b:section>
+<b:if cond='!data:view.isLayoutMode'>
+<button aria-label='تبديل الوضع الفاتح والمظلم' class='icon' id='mode' type='button'><svg viewBox='0 0 24 24'><path d='M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z'/></svg></button>
+</b:if>
+</div>
+<nav aria-label='القائمة الرئيسية' class='bar'>
+<div class='in'>
+<b:section id='menu' maxwidgets='1' name='القائمة الرئيسية' showaddelement='false'>
+  <b:widget id='LinkList11' locked='true' title='القائمة الرئيسية' type='LinkList' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      <b:widget-setting name='text-1'>كتب مدرسية</b:widget-setting>
+      <b:widget-setting name='link-1'>https://livre.edu-dz.com/</b:widget-setting>
+      <b:widget-setting name='text-0'>بنك الفروض</b:widget-setting>
+      <b:widget-setting name='link-2'>https://www.edu-dz.com/search/label/%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81</b:widget-setting>
+      <b:widget-setting name='link-0'>https://www.edu-dz.com/p/bank-exams.html</b:widget-setting>
+      <b:widget-setting name='text-2'>التوظيف</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'>
+<ul><li><b:class cond='data:view.isHomepage' name='on'/><a expr:href='data:blog.homepageUrl'>الرئيسية</a></li><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul>
+</b:includable>
+  </b:widget>
+</b:section>
+</div>
+</nav>
+</header>
+<div class='in'>
+<b:if cond='!data:view.isLayoutMode'>
+<form class='find' expr:action='data:blog.searchUrl' role='search'>
+<input aria-label='ابحث في المدونة' expr:value='data:view.search.query' name='q' placeholder='ابحث عن فرض أو درس' required='required' type='search'/>
+<button type='submit'><svg aria-hidden='true' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/></svg>بحث</button>
+</form>
+<b:if cond='data:view.isHomepage'><div class='ad' data-ad='top'/></b:if>
+</b:if>
+<b:section id='levels' maxwidgets='1' name='المراحل الدراسية' showaddelement='false'>
+  <b:widget cond='data:view.isHomepage' id='HTML1' locked='true' title='المراحل الدراسية' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="level l1" id="primary"><h2><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19z"/><path d="m13.500 6.500 4 4"/></path></path></svg><a href="https://www.edu-dz.com/p/primaire.html">التعليم الابتدائي</a></h2><ul><li><a href="https://www.edu-dz.com/p/1ap.html"><b>1</b>أولى</a></li><li><a href="https://www.edu-dz.com/p/2ap.html"><b>2</b>ثانية</a></li><li><a href="https://www.edu-dz.com/p/3ap.html"><b>3</b>ثالثة</a></li><li><a href="https://www.edu-dz.com/p/4ap.html"><b>4</b>رابعة</a></li><li><a href="https://www.edu-dz.com/p/5ap.html"><b>5</b>خامسة</a></li></ul></div>
+<div class="level l2" id="middle"><h2><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></path></path></svg><a href="https://www.edu-dz.com/p/education-moyenne.html">التعليم المتوسط</a></h2><ul style="grid-template-columns:repeat(4,minmax(0,1fr))"><li><a href="https://www.edu-dz.com/p/1am.html"><b>1</b>أولى</a></li><li><a href="https://www.edu-dz.com/p/2am.html"><b>2</b>ثانية</a></li><li><a href="https://www.edu-dz.com/p/3am.html"><b>3</b>ثالثة</a></li><li><a href="https://www.edu-dz.com/p/4am.html"><b>4</b>رابعة</a></li></ul></div>
+<div class="level l3" id="secondary"><h2><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.500V16c2 2 10 2 12 0v-4.500"/><path d="M22 9v6"/></path></path></path></svg>التعليم الثانوي</h2><ul><li><a href="https://www.edu-dz.com/p/premiere-annee-secondaire.html"><b>1</b>أولى</a></li><li><a href="https://www.edu-dz.com/p/2-annee-secondaire.html"><b>2</b>ثانية</a></li><li><a href="https://www.edu-dz.com/p/3as.html"><b>3</b>ثالثة</a></li><li class="wide"><a href="https://www.edu-dz.com/p/3as.html"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></path></svg>فضاء بكالوريا 2027</a></li></ul></div>
+<ul class="quick"><li><a href="https://www.edu-dz.com/p/bank-exams.html"><svg aria-hidden="true" viewbox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.500 13 2.500 2.500 4.500-5"/></path></path></rect></svg>بنك الفروض والاختبارات</a></li><li><a href="https://livre.edu-dz.com/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 4h4v16H4zM8 4h4v16H8z"/><path d="m13.500 5.500 3.800-1 4 15-3.800 1z"/></path></path></svg>كتب مدرسية</a></li><li><a href="https://www.edu-dz.com/search/label/%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81"><svg aria-hidden="true" viewbox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/><path d="M3 13h18"/></path></path></rect></svg>إعلانات التوظيف</a></li></ul>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><div class='levels'><data:content/></div></b:includable>
+  </b:widget>
+</b:section>
+<div class='cols'>
+<main id='main'>
+<b:section id='ad-top' maxwidgets='1' name='إعلان فوق المشاركات' showaddelement='false'>
+  <b:widget id='HTML2' locked='true' title='إعلان فوق المشاركات' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><b:if cond='data:content != &quot;&quot;'><div class='ad'><data:content/></div></b:if></b:includable>
+  </b:widget>
+</b:section>
+<b:section id='posts' maxwidgets='1' name='المشاركات' showaddelement='false'>
+  <b:widget id='Blog1' locked='true' title='رسائل المدونة الإلكترونية' type='Blog' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='commentLabel'>comments</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='authorLabel'>بواسطة</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='postLocationLabel'>Location:</b:widget-setting>
+      <b:widget-setting name='showAuthor'>true</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='timestampLabel'/>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>true</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>false</b:widget-setting>
+      <b:widget-setting name='postLabelsLabel'/>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+<b:if cond='data:view.isError'>
+<div class='lost'><b>404</b><h1 class='head'>هذه الصفحة غير موجودة</h1><p>ربما تغي&#1617;ر رابطها. جر&#1617;ب البحث أعلاه أو عد إلى الصفحة الرئيسية.</p><a class='more' expr:href='data:blog.homepageUrl'>الصفحة الرئيسية</a></div>
+<b:elseif cond='data:view.isSingleItem'/>
+<b:loop values='data:posts' var='post'><b:include data='post' name='fullPost'/></b:loop>
+<b:elseif cond='data:view.isHomepage'/>
+<h1 class='skip'><data:blog.title/></h1>
+<b:if cond='data:posts.any'>
+<section class='fresh'><div class='headline'><h2 class='head'>جديد المدونة</h2><a expr:href='data:blog.searchUrl'>عرض الكل<svg aria-hidden='true' viewBox='0 0 24 24'><path d='m14.500 6-6 6 6 6'/></svg></a></div>
+<p class='intro'>آخر الدروس والملخصات والفروض والاختبارات مع الحلول لتلاميذ الابتدائي والمتوسط والثانوي في الجزائر.</p>
+<div class='rows'><b:loop index='i' values='data:posts' var='post'><b:if cond='data:i lt 5'><b:include data='post' name='rowPost'/></b:if></b:loop></div></section>
+<div class='ad' data-ad='home'/>
+</b:if>
+<b:else/>
+<b:include name='listHead'/>
+<b:if cond='data:posts.empty'>
+<p class='note'>لا توجد مشاركات هنا. جر&#1617;ب كلمة بحث أخرى أو اختر مستواك من الصفحة الرئيسية.</p>
+<b:else/>
+<div class='rows'><b:loop values='data:posts' var='post'><b:include data='post' name='rowPost'/></b:loop></div>
+<b:if cond='data:olderPageUrl'><a class='more' expr:href='data:olderPageUrl' id='older'>عرض المزيد</a></b:if>
+</b:if>
+</b:if>
+</b:includable>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='fullPost' var='post'>
+<article class='post'>
+<b:class cond='data:post.labels.first.name contains &quot;ابتدائي&quot;' name='k1'/><b:class cond='data:post.labels.first.name contains &quot;متوسط&quot;' name='k2'/><b:class cond='data:post.labels.first.name contains &quot;ثانوي&quot;' name='k3'/><b:class cond='data:view.isPage' name='k0'/>
+<header class='hero'>
+<b:if cond='data:view.isPost'><nav aria-label='مسار الصفحة' class='crumb'><a expr:href='data:blog.homepageUrl'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='m3 11 9-8 9 8'/><path d='M5 10v10h14V10'/></svg>الرئيسية</a><b:if cond='data:post.labels'><a class='chip' expr:href='data:post.labels.first.url'><b:if cond='data:post.labels.first.name contains &quot;ابتدائي&quot;'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='m4 20 1-5L16 4l4 4L9 19z'/><path d='m13.500 6.500 4 4'/></svg><b:elseif cond='data:post.labels.first.name contains &quot;متوسط&quot;'/><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z'/><path d='M12 6v14'/></svg><b:elseif cond='data:post.labels.first.name contains &quot;ثانوي&quot;'/><svg aria-hidden='true' viewBox='0 0 24 24'><path d='m12 4 10 5-10 5L2 9z'/><path d='M6 11.500V16c2 2 10 2 12 0v-4.500'/><path d='M22 9v6'/></svg><b:elseif cond='data:post.labels.first.name contains &quot;توظيف&quot;'/><svg aria-hidden='true' viewBox='0 0 24 24'><rect height='12' rx='2' width='18' x='3' y='8'/><path d='M9 8V5h6v3'/><path d='M3 13h18'/></svg><b:else/><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M6 3h8l4 4v14H6z'/><path d='M14 3v4h4'/><path d='M9 12h6M9 16h6'/></svg></b:if><data:post.labels.first.name/></a></b:if></nav></b:if>
+<h1><data:post.title/></h1>
+<b:if cond='data:view.isPost'><p class='meta'><span><svg aria-hidden='true' viewBox='0 0 24 24'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 3.500-6 8-6s8 2 8 6'/></svg><data:post.author.name/></span><span><svg aria-hidden='true' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg><time expr:datetime='data:post.date.iso8601'><b:eval expr='format(data:post.date, &quot;d MMMM yyyy&quot;)'/></time></span><b:if cond='format(data:post.date, &quot;yyyyMMdd&quot;) != format(data:post.lastUpdated, &quot;yyyyMMdd&quot;)'><span><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M20 11a8 8 0 1 0-2 6'/><path d='M20 5v6h-6'/></svg>آخر تحديث: <time expr:datetime='data:post.lastUpdated.iso8601'><b:eval expr='format(data:post.lastUpdated, &quot;d MMMM yyyy&quot;)'/></time></span></b:if></p></b:if>
+</header>
+<b:if cond='data:view.isPost and (data:post.body contains &quot;&lt;h2&quot; or data:post.body contains &quot;&lt;h3&quot;)'><details class='toc' id='toc'><summary><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/></svg>محتويات المقال<svg aria-hidden='true' class='turn' viewBox='0 0 24 24'><path d='m6 9 6 6 6-6'/></svg></summary><ol/></details></b:if>
+<div class='post-body' expr:data-post='data:view.isPost ? &quot;1&quot; : &quot;0&quot;' id='body'><data:post.body/></div>
+<script id='art'>/*<![CDATA[*/
+(function(){
+var d=document,$=function(i){return d.getElementById(i)};
+/* محتويات المقال والجداول */
+var body=$('body'),toc=$('toc');
+if(body){
+  body.querySelectorAll('table').forEach(function(t){
+    if(t.closest('.scroll')||t.classList.contains('tr-caption-container'))return;
+    var w=d.createElement('div');w.className='scroll';t.before(w);w.append(t);
+  });
+  /* العنوان والمسار المكتوبان داخل النص يتكرران مع رأس المقال فنخفيهما */
+  var norm=function(x){return x.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[^\u0621-\u064Aa-z0-9]+/gi,' ').trim()};
+  var title=d.querySelector('.hero h1'),top=body.querySelector('h1,h2,h3');
+  if(body.dataset.post==='1'&&title&&top){
+    var want=norm(title.textContent),have=norm(top.textContent),range=d.createRange();
+    range.setStart(body,0);range.setEndBefore(top);
+    var before=range.cloneContents();
+    before.querySelectorAll('style,script').forEach(function(x){x.remove()});
+    if(want.length>9&&have.length<want.length*2&&have.indexOf(want)===0&&before.textContent.trim().length<160){
+      top.classList.add('hide');
+      for(var e=top;e&&e!==body;e=e.parentElement){
+        var p=e.previousElementSibling;
+        while(p&&/^(STYLE|SCRIPT|BR)$/.test(p.tagName))p=p.previousElementSibling;
+        if(p){if(p.querySelectorAll('a').length>1&&p.textContent.trim().length<160&&!p.querySelector('img'))p.classList.add('hide');break}
+      }
+    }
+  }
+  var hs=[].filter.call(body.querySelectorAll('h2,h3'),function(h){return h.textContent.trim()&&!h.closest('.hide')});
+  if(toc){
+    if(hs.length<2)toc.classList.add('hide');
+    else hs.forEach(function(h,i){
+      if(!h.id)h.id='part-'+(i+1);
+      var li=d.createElement('li'),a=d.createElement('a');
+      a.href='#'+h.id;a.textContent=h.textContent.trim();
+      a.onclick=function(e){e.preventDefault();h.scrollIntoView()};
+      if(h.tagName==='H3')li.className='sub';
+      li.append(a);toc.querySelector('ol').append(li);
+    });
+  }
+}
+/* روابط الملفات تتحول إلى أزرار تحميل */
+if(body&&body.dataset.post==='1'){
+  var file=/(drive|docs)\.google\.com|mediafire\.com|mega\.nz|dropbox\.com|4shared\.com|\.(pdf|docx?|pptx?|xlsx?|zip|rar)([?#]|$)/i;
+  body.querySelectorAll('a[href]').forEach(function(a){
+    if(!file.test(a.href)||a.querySelector('img')||/btnf/.test(a.className))return;
+    var words=a.textContent.trim(),around=a.parentElement===body?0:a.parentElement.textContent.trim().length-words.length;
+    if(!words||(around>40&&!a.closest('li,td')))return;
+    if(words.length<6||/^https?:/.test(words))a.textContent='تحميل الملف';
+    a.classList.add('dl');a.rel='noopener';a.target='_blank';
+    a.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>');
+  });
+}
+function adBox(key){var x=d.createElement('div');x.className='ad';x.dataset.ad=key;return x}
+if(body&&body.dataset.post==='1'){
+  var down='a.dl,a[class*=btnf],button,iframe,a[href*="drive.google"],a[href*="mediafire"],a[href*="download"],a[href$=".pdf"]';
+  /* زر ملون أو سطر كله روابط: لا نضع إعلانا بجانبه */
+  var seen=function(c){return c&&c!=='transparent'&&!/,\s*0\)$/.test(c)};
+  var buttons=function(x){
+    var links=[].slice.call(x.querySelectorAll('a'));if(x.matches('a'))links.push(x);
+    var text=x.textContent.trim().length,inLinks=0;
+    return links.some(function(a){
+      if(a.querySelector('img'))return false;
+      inLinks+=a.textContent.trim().length;
+      var c=getComputedStyle(a);return seen(c.backgroundColor)||c.backgroundImage!=='none'||(/block|flex/.test(c.display)&&parseFloat(c.paddingTop)>5);
+    })||(text>0&&inLinks/text>.6);
+  };
+  var risky=function(x){return !!x&&(x.matches(down)||!!x.querySelector(down)||buttons(x))};
+  /* كل فقرات المقال مهما كان الإطار الذي كتبت داخله */
+  var blocks=[].filter.call(body.querySelectorAll('p,ul,ol,blockquote,div'),function(x){
+    if(x.textContent.trim().length<41||x.closest('.hide,table,a,details,figure,li,.scroll'))return false;
+    if(x.parentElement.closest('p,ul,ol,blockquote'))return false;
+    if(x.tagName==='DIV'&&x.querySelector('p,div,ul,ol,table,h1,h2,h3,h4,blockquote,section,article'))return false;
+    return !/flex|grid/.test(getComputedStyle(x.parentElement).display);
+  });
+  /* يبحث عن أقرب موضع آمن إلى منتصف المقال */
+  var middle=function(list,min){
+    var m=Math.floor(list.length/2);
+    for(var k=0;k<list.length;k++){
+      var i=m+(k%2?-1:1)*Math.ceil(k/2),x=list[i];
+      if(i<min||i>=list.length-1||risky(x)||risky(x.nextElementSibling)||risky(x.previousElementSibling))continue;
+      x.after(adBox('mid'));return;
+    }
+  };
+  var brs=[].filter.call(body.querySelectorAll('br'),function(x){return !x.closest('a,li,table,h1,h2,h3,h4')});
+  var list=blocks.length>1?blocks:body.textContent.length>600?brs:[];
+  /* بعد الفقرة الأولى، أو أول موضع آمن بعدها */
+  for(var f=0;f<list.length-1;f++){
+    if(risky(list[f])||risky(list[f].nextElementSibling))continue;
+    list[f].after(adBox('start'));break;
+  }
+  if(list.length>4)middle(list,f+2);
+}
+})();
+/*]]>*/</script>
+<b:if cond='data:view.isPost'>
+<div class='share'><strong>شارك المقال</strong><a aria-label='مشاركة على فيسبوك' class='fb' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank' title='فيسبوك'><svg aria-hidden='true' class='solid' viewBox='0 0 24 24'><path d='M14 8.500h2.500V5H14c-2.500 0-4 1.600-4 4v2H7.500v3.500H10V21h3.500v-6.500h2.700l.6-3.500h-3.300V9.200c0-.5.2-.7.5-.7z'/></svg></a><a aria-label='مشاركة على واتساب' class='wa' expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url' rel='noopener' target='_blank' title='واتساب'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M4 20l1.200-4A8 8 0 1 1 8.200 19z'/><path d='M9 8.500c0 3.500 3 6.500 6.500 6.500l.5-2-2-1-1 1c-1-.5-1.700-1.200-2.200-2.200l1-1-1-2z'/></svg></a><a aria-label='مشاركة على تيليجرام' class='tg' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url' rel='noopener' target='_blank' title='تيليجرام'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M21 4 3 11l6 2.500L18 7l-6.500 8 6 4.500z'/><path d='M9 13.500V19l2.500-4'/></svg></a><button expr:data-url='data:post.url' id='copy' type='button'><svg aria-hidden='true' viewBox='0 0 24 24'><rect height='12' rx='2' width='12' x='8' y='8'/><path d='M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3'/></svg><span>نسخ الرابط</span></button></div>
+<nav aria-label='التنقل بين المقالات' class='step'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl' rel='next'><small>المقال الأحدث</small><b/></a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl' rel='prev'><small>المقال الأقدم</small><b/></a></b:if></nav>
+<b:if cond='data:post.labels'><section class='near hide' expr:data-label='data:post.labels.first.name' expr:data-self='data:post.url' id='near'><h2 class='head'>مواضيع من القسم نفسه</h2><div class='rows'/></section></b:if>
+<div class='ad' data-ad='end'/>
+<b:include data='post' name='postSchema'/>
+</b:if>
+<b:if cond='data:post.allowComments'><div class='talk'><b:include data='post' name='commentPicker'/></div></b:if>
+</article>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='listHead'>
+<b:if cond='data:view.search.label'><h1 class='head'><data:view.search.label/></h1>
+<b:elseif cond='data:view.search.query'/><h1 class='head'>نتائج البحث عن: <data:view.search.query/></h1>
+<b:elseif cond='data:view.isArchive'/><h1 class='head'>الأرشيف: <data:blog.pageName/></h1>
+<b:else/><h1 class='head'>كل المشاركات</h1></b:if>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postSchema' var='post'>
+<script type='application/ld+json'>[{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BlogPosting&quot;,&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;inLanguage&quot;:&quot;ar&quot;,&quot;datePublished&quot;:&quot;<data:post.date.iso8601.jsonEscaped/>&quot;,&quot;dateModified&quot;:&quot;<data:post.lastUpdated.iso8601.jsonEscaped/>&quot;,<b:if cond='data:post.featuredImage'>&quot;image&quot;:&quot;<data:post.featuredImage/>&quot;,</b:if>&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;<data:blog.title.jsonEscaped/>&quot;,&quot;url&quot;:&quot;<data:blog.homepageUrl.jsonEscaped/>&quot;,&quot;logo&quot;:{&quot;@type&quot;:&quot;ImageObject&quot;,&quot;url&quot;:&quot;https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjC2J0TDceOKylvwZediU9jeCRZmni73S8krJH30kz9uDKJb6tC3HHSvTss4xFz-PH_qus_cQxZt8GcOUQIa8TbaTw4PwXl8CavwljKiHZ1O9s9MgSr8oArLGMcOMtx9knzf9zy-Vnl4vudEUPaI6kxUNfAmAUaGxl9Fp7nHJYh_Xl-ugwYn1rMaV_WOE0/s461/1000065321.jpg&quot;}},&quot;mainEntityOfPage&quot;:&quot;<data:post.url.jsonEscaped/>&quot;}<b:if cond='data:post.labels'>,{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BreadcrumbList&quot;,&quot;itemListElement&quot;:[{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:1,&quot;name&quot;:&quot;الرئيسية&quot;,&quot;item&quot;:&quot;<data:blog.homepageUrl.jsonEscaped/>&quot;},{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:2,&quot;name&quot;:&quot;<data:post.labels.first.name.jsonEscaped/>&quot;,&quot;item&quot;:&quot;<data:post.labels.first.url.jsonEscaped/>&quot;},{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:3,&quot;name&quot;:&quot;<data:post.title.jsonEscaped/>&quot;}]}</b:if>]</script>
+</b:includable>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='rowPost' var='post'>
+<article class='row'>
+<b:class cond='data:post.labels.first.name contains &quot;ابتدائي&quot;' name='k1'/><b:class cond='data:post.labels.first.name contains &quot;متوسط&quot;' name='k2'/><b:class cond='data:post.labels.first.name contains &quot;ثانوي&quot;' name='k3'/>
+<span class='mark'><b:if cond='data:post.labels.first.name contains &quot;ابتدائي&quot;'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='m4 20 1-5L16 4l4 4L9 19z'/><path d='m13.500 6.500 4 4'/></svg><b:elseif cond='data:post.labels.first.name contains &quot;متوسط&quot;'/><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z'/><path d='M12 6v14'/></svg><b:elseif cond='data:post.labels.first.name contains &quot;ثانوي&quot;'/><svg aria-hidden='true' viewBox='0 0 24 24'><path d='m12 4 10 5-10 5L2 9z'/><path d='M6 11.500V16c2 2 10 2 12 0v-4.500'/><path d='M22 9v6'/></svg><b:elseif cond='data:post.labels.first.name contains &quot;توظيف&quot;'/><svg aria-hidden='true' viewBox='0 0 24 24'><rect height='12' rx='2' width='18' x='3' y='8'/><path d='M9 8V5h6v3'/><path d='M3 13h18'/></svg><b:else/><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M6 3h8l4 4v14H6z'/><path d='M14 3v4h4'/><path d='M9 12h6M9 16h6'/></svg></b:if></span>
+<div class='text'><h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+<div class='facts'><b:if cond='data:post.labels'><a class='tag' expr:href='data:post.labels.first.url' rel='tag'><data:post.labels.first.name/></a></b:if><time expr:datetime='data:post.date.iso8601'><b:eval expr='format(data:post.date, &quot;d MMMM yyyy&quot;)'/></time></div></div>
+<svg aria-hidden='true' class='go' viewBox='0 0 24 24'><path d='m14.500 6-6 6 6 6'/></svg>
+</article>
+</b:includable>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+  </b:widget>
+</b:section>
+<b:section id='ad-bottom' maxwidgets='1' name='إعلان تحت المشاركات' showaddelement='false'>
+  <b:widget id='HTML3' locked='true' title='إعلان تحت المشاركات' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><b:if cond='data:content != &quot;&quot;'><div class='ad'><data:content/></div></b:if></b:includable>
+  </b:widget>
+</b:section>
+<b:section class='hide' id='contact' maxwidgets='1' name='نموذج الاتصال' showaddelement='false'>
+  <b:widget cond='data:view.isPage' id='ContactForm1' locked='true' title='نموذج الاتصال' type='ContactForm' visible='true'>
+    <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+    <b:includable id='content'>
+  <div class='contact-form-widget'>
+    <div class='form'>
+      <form name='contact-form'>
+        <p/>
+        <data:contactFormNameMsg/>
+        <br/>
+        <input class='contact-form-name' expr:id='data:widget.instanceId + &quot;_contact-form-name&quot;' name='name' size='30' type='text' value=''/>
+        <p/>
+        <data:contactFormEmailMsg/> <span style='font-weight: bolder;'>*</span>
+        <br/>
+        <input class='contact-form-email' expr:id='data:widget.instanceId + &quot;_contact-form-email&quot;' name='email' size='30' type='text' value=''/>
+        <p/>
+        <data:contactFormMessageMsg/> <span style='font-weight: bolder;'>*</span>
+        <br/>
+        <textarea class='contact-form-email-message' cols='25' expr:id='data:widget.instanceId + &quot;_contact-form-email-message&quot;' name='email-message' rows='5'/>
+        <p/>
+        <input class='contact-form-button contact-form-button-submit' expr:id='data:widget.instanceId + &quot;_contact-form-submit&quot;' expr:value='data:contactFormSendMsg' type='button'/>
+        <p/>
+        <div style='text-align: center; max-width: 222px; width: 100%'>
+          <p class='contact-form-error-message' expr:id='data:widget.instanceId + &quot;_contact-form-error-message&quot;'/>
+          <p class='contact-form-success-message' expr:id='data:widget.instanceId + &quot;_contact-form-success-message&quot;'/>
+        </div>
+      </form>
+    </div>
+  </div>
+</b:includable>
+  </b:widget>
+</b:section>
+</main>
+<b:if cond='data:view.isLayoutMode'>
+<b:section id='store' name='مخزن: أدوات محفوظة لا تظهر للزوار' preferred='true' showaddelement='true'>
+  <b:widget id='HTML10' locked='false' title='اعلان' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7418390660537201" crossorigin="anonymous"></script>
+<!-- dous-adem -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="6501697344"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><data:content/></b:includable>
+  </b:widget>
+  <b:widget id='HTML11' locked='false' title='اعلان بعد ثالث فقرة' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- اعلانات Edu -->
+<br />
+<ins class="adsbygoogle" data-ad-client="ca-pub-7418390660537201" data-ad-format="auto" data-ad-slot="4420922162" data-full-width-responsive="true" style="display: block;"></ins><script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><data:content/></b:includable>
+  </b:widget>
+  <b:widget id='HTML15' locked='false' title='أعلان أخر الموضوع' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="autorelaxed"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="6261855512"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><data:content/></b:includable>
+  </b:widget>
+  <b:widget cond='!data:blog.isMobileRequest' id='HTML500' locked='false' title='إعلان سطح المكتب' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="7794340206"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><data:content/></b:includable>
+  </b:widget>
+  <b:widget id='HTML4' locked='false' title='مواقع صديقة' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="friends-box"><ul class="friends-grid"><li><a href="https://prstej.com/main11" target="_blank" rel="nofollow noopener">برستيج</a></li><li><a href="https://3sktv.media" target="_blank" rel="noopener">قصة عشق</a></li><li><a href="https://zomord.tv" target="_blank" rel="noopener">فيديو زمرد</a></li><li><a href="https://khamsat.com/marketing/backlinks-building/489863-%D8%B1%D8%A7%D8%A8%D8%B7-%D9%86%D8%B5%D9%8I-%D8%B9%D9%84%D9%89-%D9%85%D8%AF%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88-%D8%A7%D9%84%D8%AA%D8%B1%D8%A9%D9%8A%D9%85" target="_blank" rel="noopener">ضع رابطك</a></li></ul><div class="friends-foot">تنسيق وإعداد الأستاذ : محمد دوس - <a href="https://www.edu-dz.com" target="_blank">مدونة التربية والتعليم</a></div></div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><data:content/></b:includable>
+  </b:widget>
+  <b:widget id='AdSense1' locked='false' title='' type='AdSense' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <div class='widget-content'>
+    <b:if cond='data:adCode'>
+      <data:adCode/>
+    <b:else/>
+      <b:include name='defaultAdUnit'/>
+    </b:if>
+  </div>
+</b:includable>
+  </b:widget>
+  <b:widget id='AdSense2' locked='false' title='' type='AdSense' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <div class='widget-content'>
+    <b:if cond='data:adCode'>
+      <data:adCode/>
+    <b:else/>
+      <b:include name='defaultAdUnit'/>
+    </b:if>
+  </div>
+</b:includable>
+  </b:widget>
+  <b:widget id='LinkList1' locked='false' title='قائمة قديمة: يمكن حذفها' type='LinkList' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='text-10'>+السنة الثالثة متوسط</b:widget-setting>
+      <b:widget-setting name='link-16'>https://www.edu-dz.com/p/bank-exams.html</b:widget-setting>
+      <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      <b:widget-setting name='link-1'>https://www.edu-dz.com/p/education-moyenne.html</b:widget-setting>
+      <b:widget-setting name='link-13'>https://www.edu-dz.com/p/premiere-annee-secondaire.html</b:widget-setting>
+      <b:widget-setting name='link-2'>/#secondary</b:widget-setting>
+      <b:widget-setting name='link-12'>https://www.edu-dz.com/</b:widget-setting>
+      <b:widget-setting name='link-15'>https://www.edu-dz.com/p/3as.html</b:widget-setting>
+      <b:widget-setting name='link-0'>https://www.edu-dz.com/p/primaire.html</b:widget-setting>
+      <b:widget-setting name='link-14'><![CDATA[http://www.edu-dz.com/search/label/%D8%A7%D9%84%D8%B3%D9%86%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A?&max-results=10?max-results=10]]></b:widget-setting>
+      <b:widget-setting name='link-11'>https://www.edu-dz.com/p/4am.html</b:widget-setting>
+      <b:widget-setting name='link-10'>https://www.edu-dz.com/p/3am.html</b:widget-setting>
+      <b:widget-setting name='text-9'>+السنة الثانية متوسط</b:widget-setting>
+      <b:widget-setting name='link-9'>https://www.edu-dz.com/p/2am.html</b:widget-setting>
+      <b:widget-setting name='text-8'>+السنة الاولى متوسط</b:widget-setting>
+      <b:widget-setting name='link-7'>https://www.edu-dz.com/p/education-moyenne.html</b:widget-setting>
+      <b:widget-setting name='link-8'>https://www.edu-dz.com/p/1am.html</b:widget-setting>
+      <b:widget-setting name='link-5'>https://www.edu-dz.com/search/label/%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81</b:widget-setting>
+      <b:widget-setting name='link-6'>https://www.edu-dz.com/p/5ap.html</b:widget-setting>
+      <b:widget-setting name='link-3'>https://www.edu-dz.com/p/bank-exams.html</b:widget-setting>
+      <b:widget-setting name='link-4'>https://livre.edu-dz.com/</b:widget-setting>
+      <b:widget-setting name='text-1'>التعليم المتوسط</b:widget-setting>
+      <b:widget-setting name='text-0'>التعليم الابتدائي</b:widget-setting>
+      <b:widget-setting name='text-3'>بنك الفروض والاختبارات</b:widget-setting>
+      <b:widget-setting name='text-2'>التعليم الثانوي</b:widget-setting>
+      <b:widget-setting name='text-5'>إعلانات التوظيف</b:widget-setting>
+      <b:widget-setting name='text-4'>كتب مدرسية</b:widget-setting>
+      <b:widget-setting name='text-7'>التعليم المتوسط</b:widget-setting>
+      <b:widget-setting name='text-6'>+السنة الخامسة ابتدائي</b:widget-setting>
+      <b:widget-setting name='text-15'>+السنة الثالثة ثانوي</b:widget-setting>
+      <b:widget-setting name='text-16'>بنك الفروض و الاختبارات</b:widget-setting>
+      <b:widget-setting name='text-11'>+السنة الرابعة متوسط</b:widget-setting>
+      <b:widget-setting name='text-12'>التعليم الثانوي</b:widget-setting>
+      <b:widget-setting name='text-13'>+السنة الأولى ثانوي</b:widget-setting>
+      <b:widget-setting name='text-14'>+السنة الثانية ثانوي</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'>
+<ul><li><b:class cond='data:view.isHomepage' name='on'/><a expr:href='data:blog.homepageUrl'>الرئيسية</a></li><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul>
+</b:includable>
+  </b:widget>
+  <b:widget id='LinkList2' locked='false' title='روابط تذييل قديمة: يمكن حذفها' type='LinkList' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='link-7'>https://www.edu-dz.com/search/label/%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81?max-results=10</b:widget-setting>
+      <b:widget-setting name='link-5'>https://www.edu-dz.com/p/3as.html</b:widget-setting>
+      <b:widget-setting name='link-6'>https://www.edu-dz.com/p/bank-exams.html</b:widget-setting>
+      <b:widget-setting name='link-3'>https://www.edu-dz.com/p/premiere-annee-secondaire.html</b:widget-setting>
+      <b:widget-setting name='link-4'><![CDATA[http://www.edu-dz.com/search/label/%D8%A7%D9%84%D8%B3%D9%86%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A?&max-results=10?max-results=10]]></b:widget-setting>
+      <b:widget-setting name='text-1'>كتب مدرسية</b:widget-setting>
+      <b:widget-setting name='text-0'>بنك الفروض والاختبارات</b:widget-setting>
+      <b:widget-setting name='text-3'>_الأولى ثانوي</b:widget-setting>
+      <b:widget-setting name='text-2'>التعليم الثانوي</b:widget-setting>
+      <b:widget-setting name='text-5'>_الثالثة ثانوي</b:widget-setting>
+      <b:widget-setting name='text-4'>_الثانية ثانوي</b:widget-setting>
+      <b:widget-setting name='text-7'>اعلانات التوظيف</b:widget-setting>
+      <b:widget-setting name='text-6'>بنك الفروض و الاختبارات</b:widget-setting>
+      <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      <b:widget-setting name='link-1'>https://livre.edu-dz.com/</b:widget-setting>
+      <b:widget-setting name='link-2'>#</b:widget-setting>
+      <b:widget-setting name='link-0'>https://www.edu-dz.com/p/bank-exams.html</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><ul><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul></b:includable>
+  </b:widget>
+  <b:widget id='LinkList400' locked='false' title='Default' type='LinkList' version='2' visible='false'>
+    <b:includable id='main'><b:include name='widget-title'/><b:include name='content'/></b:includable>
+    <b:includable id='content'><b:if cond='data:title contains &quot;[ACC]&quot;'><b:include name='ACC'/><b:elseif cond='data:title contains &quot;[SOC]&quot;'/><b:include name='SOC'/><b:elseif cond='data:widget.sectionId == &quot;Auth-Sec&quot;'/><b:include name='AUTH'/><b:else/><b:include name='DEF'/></b:if></b:includable>
+  </b:widget>
+  <b:widget id='HTML85' locked='false' title='عاجل' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>تصفح حسب المستوى الدراسي</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'> <div class='headline' expr:data-title='data:content'> <h2 class='title' role='heading'> <span><data:content/></span> </h2> </div> </b:includable>
+  </b:widget>
+  <b:widget id='ContactForm50' locked='false' title='نموذج الاتصال' type='ContactForm' version='2' visible='true'>
+    <b:includable id='main'><b:if cond='data:view.isSingleItem'><b:include name='widget-title'/><b:include name='content'/></b:if></b:includable>
+    <b:includable id='content'><form autocomplete='off' name='contact-form' spellcheck='false'><div class='cnInfo'><input autocomplete='off' class='contact-form-name' expr:id='data:widget.instanceId + &quot;_contact-form-name&quot;' name='name' required='required' type='text' value=''/><label class='contactlabel' expr:for='data:widget.instanceId + &quot;_contact-form-name&quot;'><svg viewBox='-10 0 522 512'><path d='M256 410q34 0 71.5 -20t56.5 -49q-1 -28 -45 -47t-83 -19t-83 18.5t-45 47.5q19 29 56.5 49t71.5 20zM256 107q-26 0 -45 19t-19 45t19 45t45 19t45 -19t19 -45t-19 -45t-45 -19zM256 43q88 0 150.5 62.5t62.5 150.5t-62.5 150.5t-150.5 62.5t-150.5 -62.5t-62.5 -150.5 t62.5 -150.5t150.5 -62.5z' fill='currentColor'/></svg><data:contactFormNameMsg/></label></div><div class='cnInfo'><input autocomplete='off' class='contact-form-email' expr:id='data:widget.instanceId + &quot;_contact-form-email&quot;' name='email' required='required' type='text' value=''/><label class='contactlabel' expr:for='data:widget.instanceId + &quot;_contact-form-email&quot;'><svg viewBox='-10 0 522 512'><path d='M427 171v-43l-171 107l-171 -107v43l171 106zM427 85q17 0 29.5 13t12.5 30v256q0 17 -12.5 30t-29.5 13h-342q-17 0 -29.5 -13t-12.5 -30v-256q0 -17 12.5 -30t29.5 -13h342z' fill='currentColor'/></svg><data:contactFormEmailMsg/></label></div><div class='cnInfo'><textarea class='contact-form-email-message notr' cols='25' expr:id='data:widget.instanceId + &quot;_contact-form-email-message&quot;' name='email-message' required='required'/><label class='contactlabel' expr:for='data:widget.instanceId + &quot;_contact-form-email-message&quot;'><svg viewBox='-10 0 522 512'><path d='M363 235v-43h-43v43h43zM277 235v-43h-42v43h42zM192 235v-43h-43v43h43zM427 43q17 0 29.5 12.5t12.5 29.5v256q0 17 -12.5 30t-29.5 13h-299l-85 85v-384q0 -17 12.5 -29.5t29.5 -12.5h342z' fill='currentColor'/></svg><data:contactFormMessageMsg/></label></div><input class='contact-form-button contact-form-button-submit' expr:id='data:widget.instanceId + &quot;_contact-form-submit&quot;' expr:value='data:contactFormSendMsg' type='button'/><div class='contact-state'><p class='contact-form-error-message' expr:id='data:widget.instanceId + &quot;_contact-form-error-message&quot;'/><p class='contact-form-success-message' expr:id='data:widget.instanceId + &quot;_contact-form-success-message&quot;'/></div><div class='clear'/></form></b:includable>
+  </b:widget>
+  <b:widget id='LinkList3' locked='false' title='خدماتنا' type='LinkList' version='2' visible='false'>
+    <b:includable id='main'> <b:include name='widget-title'/> <b:include name='content'/> </b:includable>
+    <b:includable id='content'> <span class='posts-loading'><i class='LoaderCall an-up'/></span> <section aria-label='Blog Services' expr:class='data:skin.vars.ServiceGrid == &quot;1px&quot; ? &quot;splide services-wrapper&quot; : &quot;services-grid services-wrapper&quot;'> <div expr:class='data:skin.vars.ServiceGrid == &quot;1px&quot; ? &quot;splide__track&quot; : &quot;widget-content&quot;'> <ul> <b:class cond='data:skin.vars.ServiceGrid == &quot;1px&quot;' name='splide__list'/> <b:loop values='data:links' var='link'> <li> <b:class cond='data:skin.vars.ServiceGrid == &quot;1px&quot;' name='splide__slide'/> <a aria-disabled='true' class='waves-effect' expr:data-link='data:link.name' href='#' onclick='event.preventDefault();' role='link'><data:link.target/></a> </li> </b:loop> </ul> </div> </section> </b:includable>
+  </b:widget>
+  <b:widget id='LinkList4' locked='false' title='عداد التواصل[SOC]' type='LinkList' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      <b:widget-setting name='text-1'>x-twitter-900</b:widget-setting>
+      <b:widget-setting name='link-1'>#</b:widget-setting>
+      <b:widget-setting name='text-0'>facebook-300</b:widget-setting>
+      <b:widget-setting name='link-2'>#</b:widget-setting>
+      <b:widget-setting name='link-0'>#</b:widget-setting>
+      <b:widget-setting name='text-2'>twitter-600</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'> <b:include name='widget-title'/> <b:include name='content'/> </b:includable>
+    <b:includable id='content'><b:if cond='data:title contains &quot;[ACC]&quot;'><b:include name='ACC'/><b:elseif cond='data:title contains &quot;[SOC]&quot;'/><b:include name='SOC'/><b:elseif cond='data:widget.sectionId == &quot;Auth-Sec&quot;'/><b:include name='AUTH'/><b:else/><b:include name='DEF'/></b:if></b:includable>
+  </b:widget>
+  <b:widget id='TextList1' locked='false' title='اداة اشعار الكوكيز' type='TextList' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='shownum'/>
+      <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      <b:widget-setting name='item-0'>ضع هنا رابط معرفة المزيد</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:tag name='script' type='text/javascript'>const CookieList=[<b:loop index='i' values='data:items' var='item'>&quot;<data:item/>&quot;<b:if cond='data:i != data:items.length - 1'>,</b:if></b:loop>];</b:tag></b:includable>
+    <b:includable id='content'/>
+  </b:widget>
+  <b:widget id='HTML300' locked='false' title='ميزة شاهد ايضا' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>قد يعجبك ايضا</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'> <b:if cond='data:view.isPost and not data:view.isPreview'> <b:tag name='script' type='text/javascript'> &quot;undefined&quot;!=typeof checkLabel&amp;&amp;checkLabel&amp;&amp;document.querySelector(&quot;.seealso&quot;)&amp;&amp;(document.querySelector(&quot;.seealso&quot;).innerHTML=`<div class='seealso-title'><span class='title'><data:content/></span></div> ${alsoCode}`,document.querySelector(&quot;.seealso&quot;).classList.remove(&quot;hide&quot;)); </b:tag> <script> /*<![CDATA[*/(()=>{if("undefined"==typeof checkLabel||!checkLabel)return;let e=document.querySelector(".seealso"),t=document.querySelector(".post-body");if(!e||!t)return;let o=["pre","ins","iframe","blockquote","ul","ol",".separator","br","table",".ContactForm",".hiddenContent","h2","h3","h4","h5",".Middle-Ad",".inside-ad",".accordion-section",".seealso"].map(e=>`${e}, ${e} *`).join(", "),r=Array.from(t.children).filter(e=>!e.matches(o));if(0===r.length)return;let l=Math.floor(r.length/2),n=Array.from(document.querySelectorAll(".post-body *")).find(e=>"↔⣿↔"==e.textContent);n?n.replaceWith(e):r[l].after(e)})();/*]]>*/</script></b:if></b:includable>
+  </b:widget>
+  <b:widget id='PageList303' locked='false' title='الصفحات' type='PageList' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"http://www.edu-dz.com/","position":0,"title":"الصفحة الرئيسية"}}]]></b:widget-setting>
+      <b:widget-setting name='homeTitle'>الصفحة الرئيسية</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'> <nav aria-label='Site Pages Navigation In Footer' role='navigation'> <ul><b:class cond='data:pageListClass' expr:name='data:pageListClass'/><b:loop index='i' values='data:links' var='link'><li><b:class cond='data:link.isCurrentPage' name='selected'/><a expr:aria-label='data:link.title' expr:href='data:link.href'><span class='page'><data:link.title/></span></a><b:if cond='data:i != data:links.length - 1'><span style='color:var(--addonstext)'>|</span></b:if></li></b:loop></ul></nav> </b:includable>
+    <b:includable id='overflowButton'/>
+    <b:includable id='overflowablePageList'/>
+    <b:includable id='pageLink'/>
+    <b:includable id='pageList'/>
+  </b:widget>
+  <b:widget cond='data:blog.isMobileRequest' id='HTML501' locked='false' title='إعلان الهاتف' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="7794340206"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><div class='widget-content'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget id='HTML303' locked='false' title='حقوق المدونة' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>جميع الحقوق محفوظة &#169;</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><span><data:content/></span><a expr:href='data:blog.canonicalHomepageUrl.https'><data:blog.title/></a></b:includable>
+  </b:widget>
+  <b:widget cond='!data:blog.isMobileRequest' id='HTML502' locked='false' title='إعلان سطح المكتب' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="7794340206"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><div expr:class='data:blog.languageDirection == &quot;rtl&quot; ? &quot;widget-content an-left&quot; : &quot;widget-content an-right&quot;'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget cond='data:blog.isMobileRequest' id='HTML503' locked='false' title='إعلان الهاتف' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="7794340206"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><div class='widget-content'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget id='Profile1' locked='false' title='BlogAuthors' type='Profile' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showaboutme'>true</b:widget-setting>
+      <b:widget-setting name='showlocation'>true</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:tag name='script' type='text/javascript'> let AuthorsInfo=new Array();<b:if cond='data:team'><b:loop values='data:authors' var='author'> AuthorsInfo.push({&quot;name&quot;:&quot;<data:author.display-name/>&quot;,&quot;avatar&quot;:&quot;<b:include data='author' name='authorImageTeam'/>&quot;,&quot;urlAuth&quot;:&quot;<b:include data='author' name='teamProfileLink'/>&quot;,&quot;count&quot;:0,&quot;links&quot;:{},&quot;ADS&quot;:{},&quot;SKILLS&quot;:{}});</b:loop><b:else/> AuthorsInfo.push({&quot;name&quot;:&quot;<data:displayname/>&quot;,&quot;avatar&quot;:&quot;<b:include name='authorImageSingle'/>&quot;,&quot;urlAuth&quot;:&quot;<b:include name='userProfileLink'/>&quot;,&quot;count&quot;:0,&quot;links&quot;:{},&quot;ADS&quot;:{},&quot;SKILLS&quot;:{}})</b:if></b:tag></b:includable>
+    <b:includable id='authorImageSingle'><b:if cond='data:authorPhoto.image'><data:authorPhoto.image/><b:else/></b:if></b:includable>
+    <b:includable id='authorImageTeam' var='author'><b:if cond='data:author.authorPhoto.image'><data:author.authorPhoto.image/><b:else/></b:if></b:includable>
+    <b:includable id='authorProfileImage'/>
+    <b:includable id='content'/>
+    <b:includable id='defaultProfileImage'/>
+    <b:includable id='profileImage'/>
+    <b:includable id='teamProfile'/>
+    <b:includable id='teamProfileLink'><b:if cond='data:author.userUrl'><data:author.userUrl/></b:if></b:includable>
+    <b:includable id='userGoogleProfile'/>
+    <b:includable id='userLocation'/>
+    <b:includable id='userProfile'/>
+    <b:includable id='userProfileData'/>
+    <b:includable id='userProfileImage'/>
+    <b:includable id='userProfileInfo'/>
+    <b:includable id='userProfileLink'><b:if cond='data:userUrl'><data:userUrl/></b:if></b:includable>
+    <b:includable id='userProfileText'/>
+    <b:includable id='viewProfileLink'/>
+  </b:widget>
+  <b:widget cond='!data:blog.isMobileRequest' id='HTML504' locked='false' title='إعلان سطح المكتب' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="7794340206"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><div expr:class='data:blog.languageDirection == &quot;rtl&quot; ? &quot;widget-content an-left&quot; : &quot;widget-content an-right&quot;'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget cond='data:blog.isMobileRequest' id='HTML505' locked='false' title='إعلان الهاتف' type='HTML' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-7418390660537201"
+     data-ad-slot="7794340206"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><div class='widget-content'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget id='PageList108' locked='false' title='الصفحات' type='PageList' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='pageListJson'><![CDATA[{"link1":{"href":"https://livre.edu-dz.com/","position":1,"title":"كتب مدرسية"},"link0":{"href":"http://www.edu-dz.com/","position":0,"title":"الرئيسية"}}]]></b:widget-setting>
+      <b:widget-setting name='homeTitle'>الصفحة الرئيسية</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><hr class='drawer-divider'/><span class='drawer-group-title'>الصفحات</span><nav aria-label='Site Pages Navigation' role='navigation'> <ul><b:class cond='data:pageListClass' expr:name='data:pageListClass'/><b:loop values='data:links' var='link'><li><b:class cond='data:link.isCurrentPage' name='selected'/><a expr:aria-label='data:link.title' expr:href='data:link.href'><span class='page'><data:link.title/></span></a></li></b:loop></ul></nav> </b:includable>
+    <b:includable id='overflowButton'/>
+    <b:includable id='overflowablePageList'/>
+    <b:includable id='pageLink'/>
+    <b:includable id='pageList'/>
+  </b:widget>
+  <b:widget id='HTML200' locked='false' title='ميزة جدول التنقل' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>جدول التنقل</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'> <b:if cond='data:view.isPost and not data:view.isPreview'> <b:tag name='script' type='text/javascript'> /*<![CDATA[*/let tocHtml="",e=0;if(document.querySelector("#TOC")){const heads=document.querySelector(".post-body").querySelectorAll("h2, h3, h4, h5, h6");if(heads.length){heads.forEach(h=>{h.id="head-"+e;tocHtml+=`<li class='toc-item ${h.tagName.toLowerCase()}-item'><a href='#head-${e}'>${h.textContent}</a></li>`;e++})}}/*]]>*/let tocContent = ` <button class='toc-toggle' expr:aria-label='data:content' type='button'><span><data:content/></span><i aria-hidden='true' class='fa fa-angle-down'/></button> <nav class='toc-nav'><b:class expr:name='data:title contains &quot;close&quot; ? &quot;closed&quot; : &quot;opened&quot;'/><ul class='toc-list'>${tocHtml}</ul></nav>`; /*<![CDATA[*/const tocContainer=document.querySelector("#TOC");if(tocContainer){const heads=document.querySelector(".post-body").querySelectorAll("h2, h3, h4, h5, h6");if(heads.length){tocContainer.innerHTML=tocContent;tocContainer.querySelectorAll("li a").forEach(a=>{a.addEventListener("click",function(e){e.preventDefault();const target=document.querySelector(a.getAttribute("href"));scrollToElement(target)})});tocContainer.querySelector("button").addEventListener("click",function(){const nav=tocContainer.querySelector("nav");if(nav.classList.contains("opened")){nav.slideUp("200");setTimeout(function(){nav.classList.remove("opened")},200)}else{nav.slideDown("200","block");setTimeout(function(){nav.classList.add("opened")},200)}})}}/*]]>*/</b:tag> </b:if> </b:includable>
+  </b:widget>
+  <b:widget id='BlogArchive1' locked='false' title='BlogArchive' type='BlogArchive' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+      <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+      <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+      <b:widget-setting name='monthPattern'>MMMM yyyy</b:widget-setting>
+      <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+      <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+      <b:widget-setting name='chronological'>false</b:widget-setting>
+      <b:widget-setting name='showPosts'>false</b:widget-setting>
+      <b:widget-setting name='frequency'>DAILY</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'> <b:tag name='script' type='text/javascript'>let PostCount=<b:eval expr='data:data map (d=&gt; d.post-count)'/>.reduce(function(a,b){return a+b});</b:tag> </b:includable>
+    <b:includable id='content'/>
+    <b:includable id='flat'/>
+    <b:includable id='hierarchy'/>
+    <b:includable id='interval' var='intervals'/>
+    <b:includable id='posts' var='posts'/>
+  </b:widget>
+  <b:widget id='LinkList170' locked='false' title='صفحة تحويل الروابط' type='LinkList' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      <b:widget-setting name='text-0'>timer</b:widget-setting>
+      <b:widget-setting name='link-0'>10</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><b:tag name='script' type='text/javascript'>let stred={<b:loop values='data:links' var='link'>&#39;<data:link.name/>&#39; :<b:if cond='data:link.target in {&quot;true&quot;,&quot;false&quot;}'><data:link.target/><b:else/>&#39;<data:link.target.jsEscaped/>&#39;</b:if>,</b:loop>};</b:tag></b:includable>
+  </b:widget>
+  <b:widget id='Label2' locked='false' title='أقسام الموقع' type='Label' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'><b:include name='content'/></b:includable>
+    <b:includable id='cloud'><b:include name='labelContent'/></b:includable>
+    <b:includable id='content'><b:include name='labelContent'/></b:includable>
+    <b:includable id='list'><b:include name='labelContent'/></b:includable>
+  </b:widget>
+  <b:widget id='HTML8' locked='false' title='' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<details class="lvl-card lvl-secondary"><summary class="lvl-title"><span>التعليم الثانوي</span></summary><ul class="lvl-list"><li><a href="https://www.edu-dz.com/p/premiere-annee-secondaire.html"><span class="lvl-name">السنة الأولى ثانوي</span></a></li><li><a href="https://www.edu-dz.com/p/2-annee-secondaire.html"><span class="lvl-name">السنة الثانية ثانوي</span></a></li><li><a href="https://www.edu-dz.com/p/3as.html"><span class="lvl-name">السنة الثالثة ثانوي</span></a></li><li class="lvl-hl"><a href="https://www.edu-dz.com/p/3as.html"><span class="lvl-name">فضاء بكالوريا 2027</span></a></li></ul></details>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='HtmlContent'/></b:includable>
+  </b:widget>
+  <b:widget id='HTML7' locked='false' title='نظام التعليقات' type='HTML' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'/>
+    </b:widget-settings>
+    <b:includable id='main'><div class='commentsType'><data:content/></div></b:includable>
+  </b:widget>
+  <b:widget id='HTML6' locked='false' title='' type='HTML' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<details class="lvl-card lvl-middle"><summary class="lvl-title"><span>التعليم المتوسط</span></summary><ul class="lvl-list"><li><a href="https://www.edu-dz.com/p/1am.html"><span class="lvl-name">السنة الأولى متوسط</span></a></li><li><a href="https://www.edu-dz.com/p/2am.html"><span class="lvl-name">السنة الثانية متوسط</span></a></li><li><a href="https://www.edu-dz.com/p/3am.html"><span class="lvl-name">السنة الثالثة متوسط</span></a></li><li><a href="https://www.edu-dz.com/p/4am.html"><span class="lvl-name">السنة الرابعة متوسط</span></a></li></ul></details>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='HtmlContent'/></b:includable>
+  </b:widget>
+  <b:widget id='HTML5' locked='false' title='' type='HTML' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<div class="lvl-tabs"><input class="lvl-radio" type="radio" name="lvl" id="lvl-p" aria-label="التعليم الابتدائي" /><input class="lvl-radio" type="radio" name="lvl" id="lvl-m" aria-label="التعليم المتوسط" /><input class="lvl-radio" type="radio" name="lvl" id="lvl-s" aria-label="التعليم الثانوي" /><div class="lvl-tiles"><label class="lvl-tile lvl-primary" for="lvl-p"><span class="lvl-ico"></span><span>التعليم الابتدائي</span></label><label class="lvl-tile lvl-middle" for="lvl-m"><span class="lvl-ico"></span><span>التعليم المتوسط</span></label><label class="lvl-tile lvl-secondary" for="lvl-s"><span class="lvl-ico"></span><span>التعليم الثانوي</span></label></div><div class="lvl-panel lvl-pp lvl-primary"><ul class="lvl-list"><li><a href="https://www.edu-dz.com/p/1ap.html">السنة الأولى ابتدائي</a></li><li><a href="https://www.edu-dz.com/p/2ap.html">السنة الثانية ابتدائي</a></li><li><a href="https://www.edu-dz.com/p/3ap.html">السنة الثالثة ابتدائي</a></li><li><a href="https://www.edu-dz.com/p/4ap.html">السنة الرابعة ابتدائي</a></li><li><a href="https://www.edu-dz.com/p/5ap.html">السنة الخامسة ابتدائي</a></li></ul></div><div class="lvl-panel lvl-pm lvl-middle"><ul class="lvl-list"><li><a href="https://www.edu-dz.com/p/1am.html">السنة الأولى متوسط</a></li><li><a href="https://www.edu-dz.com/p/2am.html">السنة الثانية متوسط</a></li><li><a href="https://www.edu-dz.com/p/3am.html">السنة الثالثة متوسط</a></li><li><a href="https://www.edu-dz.com/p/4am.html">السنة الرابعة متوسط</a></li></ul></div><div class="lvl-panel lvl-ps lvl-secondary"><ul class="lvl-list"><li><a href="https://www.edu-dz.com/p/premiere-annee-secondaire.html">السنة الأولى ثانوي</a></li><li><a href="https://www.edu-dz.com/p/2-annee-secondaire.html">السنة الثانية ثانوي</a></li><li><a href="https://www.edu-dz.com/p/3as.html">السنة الثالثة ثانوي</a></li><li class="lvl-hl"><a href="https://www.edu-dz.com/p/3as.html">فضاء بكالوريا 2027</a></li></ul></div></div>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='HtmlContent'/></b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+<aside>
+<b:section id='side' name='الشريط الجانبي' showaddelement='true'>
+  <b:widget cond='!data:view.isHomepage' id='PopularPosts1' locked='false' title='الأكثر قراءة' type='PopularPosts' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+      <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+      <b:widget-setting name='showSnippets'>false</b:widget-setting>
+      <b:widget-setting name='timeRange'>LAST_MONTH</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'><b:if cond='data:posts.any'><h2><data:title/></h2><ol class='top5' style='list-style:none;padding:0'><b:loop values='data:posts' var='post'><li><a expr:href='data:post.url'><data:post.title/></a></li></b:loop></ol></b:if></b:includable>
+  </b:widget>
+  <b:widget cond='!data:view.isHomepage' id='Label1' locked='false' title='الأقسام' type='Label' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'><h2><data:title/></h2><ul class='cats'><b:loop values='data:labels' var='label'><li><a expr:href='data:label.url'><data:label.name/><small><data:label.count/></small></a></li></b:loop></ul></b:includable>
+    <b:includable id='cloud'>
+  <b:loop values='data:labels' var='label'>
+    <span class='label-size'>
+      <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
+      <a class='label-name' expr:href='data:label.url'>
+        <data:label.name/>
+        <b:if cond='data:this.showFreqNumbers'>
+          <span class='label-count'><data:label.count/></span>
+        </b:if>
+      </a>
+    </span>
+  </b:loop>
+</b:includable>
+    <b:includable id='content'>
+  <div class='widget-content'>
+    <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
+    <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
+    <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
+  </div>
+</b:includable>
+    <b:includable id='list'>
+  <ul>
+    <b:loop values='data:labels' var='label'>
+      <li>
+        <a class='label-name' expr:href='data:label.url'>
+          <data:label.name/>
+          <b:if cond='data:this.showFreqNumbers'>
+            <span class='label-count'><data:label.count/></span>
+          </b:if>
+        </a>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+  </b:widget>
+</b:section>
+</aside>
+</div>
+</div>
+<footer>
+<div class='in'>
+<b:if cond='!data:view.isLayoutMode'><strong><data:blog.title/></strong></b:if>
+<b:section id='foot' maxwidgets='1' name='روابط التذييل' showaddelement='false'>
+  <b:widget id='LinkList12' locked='true' title='روابط التذييل' type='LinkList' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='link-5'>https://www.edu-dz.com/search/label/%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81</b:widget-setting>
+      <b:widget-setting name='link-3'>https://www.edu-dz.com/p/bank-exams.html</b:widget-setting>
+      <b:widget-setting name='link-4'>https://livre.edu-dz.com/</b:widget-setting>
+      <b:widget-setting name='text-1'>التعليم المتوسط</b:widget-setting>
+      <b:widget-setting name='text-0'>التعليم الابتدائي</b:widget-setting>
+      <b:widget-setting name='text-3'>بنك الفروض والاختبارات</b:widget-setting>
+      <b:widget-setting name='text-2'>التعليم الثانوي</b:widget-setting>
+      <b:widget-setting name='text-5'>إعلانات التوظيف</b:widget-setting>
+      <b:widget-setting name='text-4'>كتب مدرسية</b:widget-setting>
+      <b:widget-setting name='sorting'>NONE</b:widget-setting>
+      <b:widget-setting name='link-1'>https://www.edu-dz.com/p/education-moyenne.html</b:widget-setting>
+      <b:widget-setting name='link-2'>/#secondary</b:widget-setting>
+      <b:widget-setting name='link-0'>https://www.edu-dz.com/p/primaire.html</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><b:include name='content'/></b:includable>
+    <b:includable id='content'><ul><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul></b:includable>
+  </b:widget>
+</b:section>
+<b:if cond='!data:view.isLayoutMode'><p class='copy'>جميع الحقوق محفوظة &#169; <span id='year'>2026</span> <data:blog.title/></p></b:if>
+</div>
+</footer>
+<b:if cond='!data:view.isLayoutMode'>
+<script id='app'>/*<![CDATA[*/
+(function(){
+var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+$('year').textContent=new Date().getFullYear();
+/* الوضع المظلم */
+$('mode').onclick=function(){
+  var dark=root.getAttribute('data-theme')!=='dark';
+  root.setAttribute('data-theme',dark?'dark':'light');
+  try{localStorage.setItem('edu-theme',dark?'dark':'light')}catch(e){}
+};
+/* التواريخ */
+function dates(box){
+  box.querySelectorAll('time[datetime]:not([data-ok])').forEach(function(t){
+    var p=t.getAttribute('datetime').match(/^(\d+)-(\d+)-(\d+)/);
+    if(!p)return;
+    var x=new Date(+p[1],p[2]-1,+p[3]);
+    t.setAttribute('data-ok','1');
+    var now=new Date(),day=function(v){return Date.UTC(v.getFullYear(),v.getMonth(),v.getDate())/864e5},ago=day(now)-day(x);
+    var full=x.getDate()+' '+x.toLocaleDateString('ar-DZ',{month:'long'})+(x.getFullYear()===now.getFullYear()?'':' '+x.getFullYear());
+    if(!t.closest('.row')){t.textContent=x.getDate()+' '+x.toLocaleDateString('ar-DZ',{month:'long'})+' '+x.getFullYear();return}
+    t.textContent=ago===0?'اليوم':ago===1?'أمس':ago===2?'منذ يومين':ago>2&&ago<7?'منذ '+ago+' أيام':full;
+  });
+}
+dates(d);
+/* عرض المزيد دون إعادة تحميل الصفحة */
+var older=$('older');
+if(older)older.onclick=function(e){
+  e.preventDefault();
+  if(older.dataset.busy)return;
+  older.dataset.busy=1;older.textContent='جار التحميل...';
+  fetch(older.href).then(function(r){if(!r.ok)throw r;return r.text()}).then(function(h){
+    var p=new DOMParser().parseFromString(h,'text/html'),list=d.querySelector('.rows'),next=p.getElementById('older');
+    p.querySelectorAll('.rows .row').forEach(function(x){list.append(d.importNode(x,true))});
+    dates(list);delete older.dataset.busy;
+    if(next){older.href=next.getAttribute('href');older.textContent='عرض المزيد'}else older.remove();
+  }).catch(function(){location.href=older.href});
+};
+/* الإعلانات: تظهر فعليا على الموقع الأصلي فقط، وفي غيره مربعات توضح المكان */
+var ADS={
+  site:'edu-dz.com',
+  client:'ca-pub-7418390660537201',
+  home:{slot:'7794340206',name:'إعلان الرئيسية'},
+  top:{slot:'7794340206',name:'إعلان تحت البحث',fixed:true},
+  start:{slot:'4420922162',name:'إعلان أول المقال'},
+  mid:{slot:'6501697344',name:'إعلان وسط المقال'},
+  end:{slot:'6261855512',name:'إعلان آخر المقال',format:'autorelaxed'}
+};
+var boxes=[].slice.call(d.querySelectorAll('.ad[data-ad]'));
+if(!new RegExp('(^|\\.)'+ADS.site.replace('.','\\.')+'$').test(location.hostname)){
+  boxes.forEach(function(x){x.classList.add('test');x.textContent=ADS[x.dataset.ad].name});
+}else if(boxes.length){
+  var fill=function(x){
+    var c=ADS[x.dataset.ad],n=d.createElement('ins');
+    n.className='adsbygoogle';n.dataset.adClient=ADS.client;n.dataset.adSlot=c.slot;if(!c.fixed){n.dataset.adFormat=c.format||'auto';if(!c.format)n.dataset.fullWidthResponsive='true'}
+    x.append(n);(window.adsbygoogle=window.adsbygoogle||[]).push({});
+  };
+  var ready=function(){
+    if(!d.querySelector('script[src*="adsbygoogle.js"]')){
+      var j=d.createElement('script');j.async=true;j.crossOrigin='anonymous';
+      j.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;d.head.append(j);
+    }
+    if(!('IntersectionObserver' in window)){boxes.forEach(fill);return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}})},{rootMargin:'600px'});
+    boxes.forEach(function(x){io.observe(x)});
+  };
+  if(d.readyState==='complete')ready();else window.addEventListener('load',ready);
+}
+/* نسخ الرابط */
+var copy=$('copy');
+if(copy)copy.onclick=function(){
+  var say=function(x){copy.querySelector('span').textContent=x};
+  navigator.clipboard.writeText(copy.dataset.url).then(function(){say('تم النسخ')},function(){say('تعذر النسخ')});
+};
+/* مواضيع من القسم نفسه */
+var near=$('near');
+if(near)fetch('/feeds/posts/summary/-/'+encodeURIComponent(near.dataset.label)+'?alt=json&max-results=7').then(function(r){return r.json()}).then(function(j){
+  var clean=function(u){return u.replace(/^https?:/,'')},n=0;
+  (j.feed.entry||[]).forEach(function(en){
+    var l=en.link.find(function(x){return x.rel==='alternate'});
+    if(!l||clean(l.href)===clean(near.dataset.self)||n>5)return;
+    n++;
+    var row=d.createElement('article'),h=d.createElement('h3'),a=d.createElement('a'),t=d.createElement('time'),x=d.createElement('div'),w=d.createElement('div'),chip=d.querySelector('.hero .chip svg'),mk=d.createElement('span');
+    row.className='row '+(d.querySelector('.post').className.match(/k[123]/)||[''])[0];
+    mk.className='mark';if(chip)mk.append(chip.cloneNode(true));
+    a.href=l.href;a.textContent=en.title.$t;h.append(a);
+    t.setAttribute('datetime',en.published.$t);x.className='facts';x.append(t);
+    w.className='text';w.append(h,x);row.append(mk,w);near.querySelector('.rows').append(row);
+  });
+  dates(near);if(n)near.classList.remove('hide');
+}).catch(function(){});
+/* عنوان المقال الأحدث والأقدم: يقرأ بداية الصفحة فقط */
+function titleOf(u){
+  return fetch(u.pathname+u.search).then(function(res){
+    if(!res.ok)throw res;
+    var pick=function(h){var m=h.match(/<title>([\s\S]*?)<\/title>/i);return m&&new DOMParser().parseFromString(m[1],'text/html').documentElement.textContent.trim()};
+    if(!res.body||!res.body.getReader)return res.text().then(pick);
+    var rd=res.body.getReader(),dec=new TextDecoder(),h='';
+    return (function next(){return rd.read().then(function(p){
+      if(p.value)h+=dec.decode(p.value,{stream:true});
+      var v=pick(h);if(v||p.done){rd.cancel();return v}
+      return next();
+    })})();
+  });
+}
+var steps=d.querySelector('.step');
+if(steps){
+  var blog=(d.querySelector('footer strong')||{}).textContent||'';
+  var name=function(){steps.querySelectorAll('a').forEach(function(a){
+    titleOf(new URL(a.href)).then(function(v){if(v)a.querySelector('b').textContent=v.replace(blog+': ','')}).catch(function(){});
+  })};
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){so.disconnect();name()}},{rootMargin:'500px'});so.observe(steps);
+  }else name();
+}
+/* نموذج الاتصال: يظهر في الصفحة التي فيها عنصر باسم contactpage */
+var page=$('contactpage'),form=$('ContactForm1');
+if(page&&form){page.textContent='';page.append(form)}
+})();
+/*]]>*/</script>
+<b:if cond='data:blog.analyticsAccountNumber'><b:include data='blog' name='google-analytics'/></b:if>
+</b:if>
+</body>
+</html>
