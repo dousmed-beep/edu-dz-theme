@@ -29,7 +29,7 @@
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
 <b:skin version='1.0.0'><![CDATA[
-/* قالب مدونة التربية والتعليم - الإصدار 2.2
+/* قالب مدونة التربية والتعليم - الإصدار 2.3
 <Group description="الألوان" selector="body">
 <Variable name="main.color" description="اللون الرئيسي" type="color" default="#0b7a43" value="#0b7a43"/>
 <Variable name="primary.color" description="لون الابتدائي" type="color" default="#0b7a43" value="#0b7a43"/>
@@ -1533,6 +1533,13 @@ if(copy)copy.onclick=function(){
   var say=function(x){copy.querySelector('span').textContent=x};
   navigator.clipboard.writeText(copy.dataset.url).then(function(){say('تم النسخ')},function(){say('تعذر النسخ')});
 };
+/* المشاركة على واتساب وتيليجرام: عنوان المقال مع الرابط */
+var head=d.querySelector('.hero h1'),wa=d.querySelector('.share .wa'),tg=d.querySelector('.share .tg');
+if(head&&copy){
+  var t=head.textContent.trim(),u=copy.dataset.url;
+  if(wa)wa.href='https://api.whatsapp.com/send?text='+encodeURIComponent(t+'\n'+u);
+  if(tg)tg.href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t);
+}
 /* مواضيع من القسم نفسه */
 var near=$('near');
 if(near)fetch('/feeds/posts/summary/-/'+encodeURIComponent(near.dataset.label)+'?alt=json&max-results=7').then(function(r){return r.json()}).then(function(j){
