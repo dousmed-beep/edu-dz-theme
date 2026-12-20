@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل صور Blogger إلى WebP</title>
+<meta name="claude:search" content="أداة يلصق فيها صاحب مدونة Blogger كود HTML لمقاله فتعيده بروابط صور مصغرة بصيغة WebP مع تحميل كسول للصور. مربعان للإدخال والإخراج وزر نسخ وإحصاء للصور المحولة، بألوان خضراء. محول صور، ضغط صور، تسريع المدونة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#0b7a43;--hi:#ffc400;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#15231b,#e8efe9);--mute:light-dark(#586a5f,#a3b3a8);--line:light-dark(#d9e4dd,#2a3830);--soft:light-dark(#f1f6f2,#19231d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Readex Pro',Tahoma,sans-serif;overflow-x:clip}
+button,select,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--g);color:#fff;padding:20px 16px 22px}
+header div,main{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.15}
+header p{margin:6px 0 0;opacity:.9}
+</style>
+<header><div><h1>صور المقال إلى WebP</h1><p>الصق كود المقال من وضع HTML في Blogger، وخذه بصور أخف.</p></div></header>
+
+<style>
+main{padding:18px 16px 40px;display:grid;gap:16px}
+label.t{display:block;font-weight:700;margin-bottom:6px}
+textarea{width:100%;min-height:190px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--soft);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;resize:vertical}
+textarea:focus{border-color:var(--g);outline:0}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.opts select{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px}
+.opts input{width:20px;height:20px;accent-color:var(--g)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:48px;padding:0 22px;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.btn.hi{background:var(--hi);color:#241c00}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stats div{padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.stats b{display:block;font-size:28px;line-height:1.1;color:var(--g)}
+.stats span{font-size:14px;color:var(--mute)}
+.msg{min-height:1.6em;font-weight:600;color:var(--g)}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.note li{margin-block:4px}
+</style>
+<main>
+<div>
+<label class="t" for="src">1. كود المقال (من وضع HTML)</label>
+<textarea id="src" spellcheck="false" placeholder="&lt;div class=&quot;separator&quot;&gt;&lt;a href=&quot;https://blogger.googleusercontent.com/...&quot;&gt;&lt;img src=&quot;...&quot;&gt;&lt;/a&gt;&lt;/div&gt;"></textarea>
+</div>
+
+<div class="opts">
+<label for="w">عرض الصورة:
+<select id="w">
+<option value="640">640 (هاتف)</option>
+<option value="800" selected>800 (مقترح)</option>
+<option value="1000">1000</option>
+<option value="1200">1200 (صور فيها نص صغير)</option>
+</select></label>
+<label><input type="checkbox" id="lazy" checked> تحميل الصور عند النزول إليها</label>
+<label><input type="checkbox" id="links" checked> صور التكبير أيضاً</label>
+</div>
+
+<div class="row">
+<button class="btn" id="go" type="button">حوّل الصور</button>
+<button class="btn alt" id="demo" type="button">جرّب بمثال</button>
+<button class="btn alt" id="clear" type="button">مسح</button>
+</div>
+
+<div class="stats" aria-live="polite">
+<div><b id="nImg">0</b><span>صورة في المقال</span></div>
+<div><b id="nConv">0</b><span>حُوّلت إلى WebP</span></div>
+<div><b id="nLazy">0</b><span>تُحمّل عند النزول</span></div>
+<div><b id="nSkip">0</b><span>صورة خارجية تُركت</span></div>
+</div>
+
+<div>
+<label class="t" for="out">2. الكود الجديد: انسخه والصقه مكان القديم</label>
+<textarea id="out" spellcheck="false" readonly></textarea>
+</div>
+<div class="row"><button class="btn hi" id="copy" type="button">نسخ الكود الجديد</button></div>
+<p class="msg" id="msg"></p>
+
+<ul class="note">
+<li>تُحوّل فقط صور Blogger المرفوعة عندك (blogger.googleusercontent.com وbp.blogspot.com)، وتبقى الصورة الأصلية محفوظة كما هي.</li>
+<li>لا تُكبَّر صورة أصغر من العرض المختار.</li>
+<li>أول صورة في المقال تُحمّل فوراً لأنها أول ما يراه الزائر، والباقي عند النزول إليه.</li>
+<li>بعد اللصق في Blogger، افتح المعاينة وتأكد أن الصور ظاهرة قبل النشر.</li>
+</ul>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const HOST=/^(https?:)?\/\/([a-z0-9-]+\.)?(blogger\.googleusercontent\.com|bp\.blogspot\.com|googleusercontent\.com)\//i;
+const SEG=/\/(s|w|h)(\d+)([^\/]*)\/([^\/]+)$/i;
+const NEW=/=([swh])(\d+)[^\/=]*$/i;
+
+function size(u){const m=u.match(SEG)||u.match(NEW);return m?+m[2]:0}
+function conv(u,W,keep){
+  if(!HOST.test(u))return null;
+  const n=size(u),w=keep?(n||1600):(n&&n<W?n:W),seg=(keep?'s':'w')+w+'-rw';
+  if(SEG.test(u))return u.replace(SEG,(m,a,b,c,f)=>'/'+seg+'/'+f);
+  if(/\/img\/[ab]\//.test(u)&&!/\.[a-z]{3,4}$/i.test(u))return NEW.test(u)?u.replace(NEW,'='+seg):u+'='+seg;
+  return null;
+}
+function run(){
+  const W=+$('w').value,lazy=$('lazy').checked,links=$('links').checked;
+  let img=0,done=0,lz=0,skip=0,first=true;
+  let html=$('src').value.replace(/<img\b[^>]*>/gi,tag=>{
+    img++;
+    tag=tag.replace(/(\ssrc\s*=\s*)(["'])([^"']+)\2/i,(m,a,q,u)=>{const c=conv(u,W,false);if(c){done++;return a+q+c+q}skip++;return m});
+    tag=tag.replace(/\ssrcset\s*=\s*(["'])[^"']*\1/i,'');
+    if(lazy&&!first&&!/\sloading\s*=/i.test(tag)){tag=tag.replace(/<img\b/i,'<img loading="lazy" decoding="async"');lz++}
+    first=false;return tag;
+  });
+  if(links)html=html.replace(/(<a\b[^>]*\shref\s*=\s*)(["'])([^"']+)\2/gi,(m,a,q,u)=>{const c=conv(u,W,true);return c?a+q+c+q:m});
+  $('out').value=html;$('nImg').textContent=img;$('nConv').textContent=done;$('nLazy').textContent=lz;$('nSkip').textContent=skip;
+  $('msg').textContent=!$('src').value.trim()?'':img?'تم. انسخ الكود الجديد.':'لم أجد أي صورة في هذا الكود.';
+}
+$('go').onclick=run;
+['w','lazy','links'].forEach(i=>$(i).onchange=()=>{if($('src').value.trim())run()});
+$('src').addEventListener('input',()=>{clearTimeout(run.t);run.t=setTimeout(run,300)});
+$('clear').onclick=()=>{$('src').value='';run();$('src').focus()};
+$('demo').onclick=()=>{
+  $('src').value='<p>ملخص درس الكسور للسنة الأولى متوسط.</p>\n<div class="separator" style="clear: both;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhExample1/s1600/lesson-1.jpg" style="display: block; padding: 1em 0; text-align: center;"><img alt="" border="0" width="600" data-original-height="1131" data-original-width="1600" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhExample1/s600/lesson-1.jpg"/></a></div>\n<p>تمرين محلول:</p>\n<div class="separator"><a href="https://blogger.googleusercontent.com/img/a/AVvXsEgExample2=s2048"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEgExample2=w640-h452" width="640" height="452"/></a></div>';
+  run();
+};
+$('copy').onclick=async()=>{
+  const o=$('out');if(!o.value){$('msg').textContent='الصق كود المقال أولاً.';return}
+  try{await navigator.clipboard.writeText(o.value);$('msg').textContent='تم نسخ الكود الجديد. الصقه في وضع HTML في Blogger.'}
+  catch(e){o.removeAttribute('readonly');o.focus();o.select();$('msg').textContent='حدد الكود المظلل وانسخه يدوياً.'}
+};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
