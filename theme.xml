@@ -29,7 +29,7 @@
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
 <b:skin version='1.0.0'><![CDATA[
-/* قالب مدونة التربية والتعليم - الإصدار 2.3
+/* قالب مدونة التربية والتعليم - الإصدار 2.4
 <Group description="الألوان" selector="body">
 <Variable name="main.color" description="اللون الرئيسي" type="color" default="#0b7a43" value="#0b7a43"/>
 <Variable name="primary.color" description="لون الابتدائي" type="color" default="#0b7a43" value="#0b7a43"/>
@@ -186,11 +186,9 @@ svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;st
 .step b{display:block;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
 /* ---------- الإعلانات ---------- */
 .intro{color:var(--mute);margin-bottom:1rem}
-.ad[data-ad]{clear:both;min-height:17.5rem;margin-block:2.5rem;text-align:center}
+.ad[data-ad]{clear:both;min-height:17.5rem;margin-block:3rem;padding-block:.5rem;text-align:center}
 .ad[data-ad]::before{content:'إعلانات';display:block;font-size:.75rem;line-height:1.5;color:var(--mute);margin-bottom:.25rem}
 .ad ins{display:block}
-.ad[data-ad=top]{min-height:7.75rem;margin-block:1.5rem}
-.ad[data-ad=top] ins{width:100%;height:100px}
 .ad.test{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:.875rem;color:var(--mute)}
 .ad:has(ins[data-ad-status=unfilled]){display:none}
 /* ---------- التعليقات ونموذج الاتصال ---------- */
@@ -320,7 +318,6 @@ body#layout footer,body#layout .bar{background:none;color:#222;padding:0}
 <input aria-label='ابحث في المدونة' expr:value='data:view.search.query' name='q' placeholder='ابحث عن فرض أو درس' required='required' type='search'/>
 <button type='submit'><svg aria-hidden='true' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/></svg>بحث</button>
 </form>
-<b:if cond='data:view.isHomepage'><div class='ad' data-ad='top'/></b:if>
 </b:if>
 <b:section id='levels' maxwidgets='1' name='المراحل الدراسية' showaddelement='false'>
   <b:widget cond='data:view.isHomepage' id='HTML1' locked='true' title='المراحل الدراسية' type='HTML' version='2' visible='true'>
@@ -656,6 +653,13 @@ if(body&&body.dataset.post==='1'){
     })||(text>0&&inLinks/text>.6);
   };
   var risky=function(x){return !!x&&(x.matches(down)||!!x.querySelector(down)||buttons(x))};
+  /* لا زر ولا رابط تحميل في عنصرين قبل الإعلان ولا عنصرين بعده */
+  var safe=function(x){
+    var a=x.previousElementSibling,b=a&&a.previousElementSibling,c=x.nextElementSibling,e=c&&c.nextElementSibling;
+    return !risky(x)&&!risky(a)&&!risky(b)&&!risky(c)&&!risky(e);
+  };
+  /* طول نص المقال: المقال القصير لا يحمل إعلانا داخله */
+  var size=body.textContent.replace(/\s+/g,' ').trim().length;
   /* كل فقرات المقال مهما كان الإطار الذي كتبت داخله */
   var blocks=[].filter.call(body.querySelectorAll('p,ul,ol,blockquote,div'),function(x){
     if(x.textContent.trim().length<41||x.closest('.hide,table,a,details,figure,li,.scroll'))return false;
@@ -668,18 +672,20 @@ if(body&&body.dataset.post==='1'){
     var m=Math.floor(list.length/2);
     for(var k=0;k<list.length;k++){
       var i=m+(k%2?-1:1)*Math.ceil(k/2),x=list[i];
-      if(i<min||i>=list.length-1||risky(x)||risky(x.nextElementSibling)||risky(x.previousElementSibling))continue;
+      if(i<min||i>=list.length-2||!safe(x))continue;
       x.after(adBox('mid'));return;
     }
   };
   var brs=[].filter.call(body.querySelectorAll('br'),function(x){return !x.closest('a,li,table,h1,h2,h3,h4')});
   var list=blocks.length>1?blocks:body.textContent.length>600?brs:[];
   /* بعد الفقرة الأولى، أو أول موضع آمن بعدها */
-  for(var f=0;f<list.length-1;f++){
-    if(risky(list[f])||risky(list[f].nextElementSibling))continue;
-    list[f].after(adBox('start'));break;
+  var f=list.length,put=false;
+  if(size>=700)for(f=0;f<list.length-2;f++){
+    if(!safe(list[f]))continue;
+    list[f].after(adBox('start'));put=true;break;
   }
-  if(list.length>4)middle(list,f+2);
+  /* الإعلان الثاني للمقالات الطويلة فقط، وبعيدا عن الأول */
+  if(put&&size>=2500&&list.length>=8)middle(list,f+4);
 }
 })();
 /*]]>*/</script>
@@ -687,7 +693,6 @@ if(body&&body.dataset.post==='1'){
 <div class='share'><strong>شارك المقال</strong><a aria-label='مشاركة على فيسبوك' class='fb' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank' title='فيسبوك'><svg aria-hidden='true' class='solid' viewBox='0 0 24 24'><path d='M14 8.500h2.500V5H14c-2.500 0-4 1.600-4 4v2H7.500v3.500H10V21h3.500v-6.500h2.700l.6-3.500h-3.300V9.200c0-.5.2-.7.5-.7z'/></svg></a><a aria-label='مشاركة على واتساب' class='wa' expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url' rel='noopener' target='_blank' title='واتساب'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M4 20l1.200-4A8 8 0 1 1 8.200 19z'/><path d='M9 8.500c0 3.500 3 6.500 6.500 6.500l.5-2-2-1-1 1c-1-.5-1.700-1.200-2.200-2.200l1-1-1-2z'/></svg></a><a aria-label='مشاركة على تيليجرام' class='tg' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url' rel='noopener' target='_blank' title='تيليجرام'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M21 4 3 11l6 2.500L18 7l-6.500 8 6 4.500z'/><path d='M9 13.500V19l2.500-4'/></svg></a><button expr:data-url='data:post.url' id='copy' type='button'><svg aria-hidden='true' viewBox='0 0 24 24'><rect height='12' rx='2' width='12' x='8' y='8'/><path d='M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3'/></svg><span>نسخ الرابط</span></button></div>
 <nav aria-label='التنقل بين المقالات' class='step'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl' rel='next'><small>المقال الأحدث</small><b/></a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl' rel='prev'><small>المقال الأقدم</small><b/></a></b:if></nav>
 <b:if cond='data:post.labels'><section class='near hide' expr:data-label='data:post.labels.first.name' expr:data-self='data:post.url' id='near'><h2 class='head'>مواضيع من القسم نفسه</h2><div class='rows'/></section></b:if>
-<div class='ad' data-ad='end'/>
 <b:include data='post' name='postSchema'/>
 </b:if>
 <b:if cond='data:post.allowComments'><div class='talk'><b:include data='post' name='commentPicker'/></div></b:if>
@@ -1502,10 +1507,8 @@ var ADS={
   site:'edu-dz.com',
   client:'ca-pub-7418390660537201',
   home:{slot:'7794340206',name:'إعلان الرئيسية'},
-  top:{slot:'7794340206',name:'إعلان تحت البحث',fixed:true},
   start:{slot:'4420922162',name:'إعلان أول المقال'},
-  mid:{slot:'6501697344',name:'إعلان وسط المقال'},
-  end:{slot:'6261855512',name:'إعلان آخر المقال',format:'autorelaxed'}
+  mid:{slot:'6501697344',name:'إعلان وسط المقال'}
 };
 var boxes=[].slice.call(d.querySelectorAll('.ad[data-ad]'));
 if(!new RegExp('(^|\\.)'+ADS.site.replace('.','\\.')+'$').test(location.hostname)){
